@@ -4,32 +4,29 @@ using UnityEngine;
 public class EpisodeSelectionManager : MonoBehaviour
 {
     [Header("배틀 씬 설정")]
-    [SerializeField]
-    private string battleSceneName = "04_Battle";
+    [SerializeField] private string battleSceneName = "04_Battle";
 
-    // 에피소드 버튼에서 호출할 함수
     public void OnClickEpisode(string episodeId)
     {
-        // ID 확인
         if (string.IsNullOrEmpty(episodeId))
         {
             Debug.LogWarning("에피소드 ID가 비어 있습니다.");
             return;
         }
 
-        // SceneLoader 확인
         if (SceneLoader.Instance == null)
         {
             Debug.LogError("SceneLoader를 찾을 수 없습니다.");
             return;
         }
 
-        // 선택한 에피소드 저장
+        // 선택한 에피소드 ID 전달
         EpisodeTransferData.SetEpisode(episodeId);
 
-        Debug.Log("선택된 에피소드: " + episodeId);
+        Debug.Log("선택한 에피소드: " + episodeId);
+        Debug.Log("SceneLoader 직접 호출");
 
-        // 배틀 씬 이동
+        // SceneLoader를 통해 배틀 씬 이동
         SceneLoader.Instance.LoadScene(battleSceneName);
     }
 }
