@@ -1,20 +1,50 @@
+
 using UnityEngine;
+
+[System.Serializable]
+public class EpisodePanelData
+{
+    public string episodeId;
+    public GameObject targetPanel;
+}
 
 public class BattleEpisodeReceiver : MonoBehaviour
 {
-    public string CurrentEpisodeId { get; private set; }
+    [Header("에피소드별 패널 연결")]
+    [SerializeField]
+    private EpisodePanelData[] episodePanels;
 
     private void Awake()
     {
-        CurrentEpisodeId = EpisodeTransferData.SelectedEpisodeId;
-
-        if (string.IsNullOrEmpty(CurrentEpisodeId))
+        // 모든 에피소드 패널 비활성화
+        foreach (EpisodePanelData data in episodePanels)
         {
-            Debug.LogWarning("전달받은 에피소드 ID가 없습니다.");
-            return;
+            if (data.targetPanel != null)
+            {
+                data.targetPanel.SetActive(false);
+            }
         }
 
-        Debug.Log("배틀 씬 진입!");
-        Debug.Log("불러온 에피소드: " + CurrentEpisodeId);
+        // 길드에서 전달받은 에피소드 ID
+        string selectedId = EpisodeTransferData.SelectedEpisodeId;
+
+        Debug.Log("전달받은 에피소드 ID: " + selectedId);
+
+        // ID에 맞는 패널 활성화
+        foreach (EpisodePanelData data in episodePanels)
+        {
+            if (data.episodeId == selectedId)
+            {
+                if (data.targetPanel != null)
+                {
+                    data.targetPanel.SetActive(true);
+                    Debug.Log("에피소드 패널 활성화: " + data.episodeId);
+                }
+
+                return;
+            }
+        }
+
+        Debug.LogWarning("해당 에피소드의 패널을 찾지 못했습니다: " + selectedId);
     }
 }
