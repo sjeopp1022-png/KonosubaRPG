@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: d5acd92c1b385af4cb8d751ac8c864e7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7054225416998919054
+    second: character_100_frog_0
+  - first:
+      213: 6827092354082804570
+    second: character_100_frog_1
+  - first:
+      213: -4517640705544975232
+    second: character_100_frog_2
+  - first:
+      213: -2750446516664252852
+    second: character_100_frog_3
+  - first:
+      213: -2651870416366429759
+    second: character_100_frog_4
+  - first:
+      213: -8626676152079288997
+    second: character_100_frog_5
+  - first:
+      213: -6331069775062412982
+    second: character_100_frog_6
+  - first:
+      213: 3694216556849791531
+    second: character_100_frog_7
+  - first:
+      213: -2695374016323053381
+    second: character_100_frog_8
+  - first:
+      213: 560744650303275946
+    second: character_100_frog_9
+  - first:
+      213: 7160324568482227540
+    second: character_100_frog_10
+  - first:
+      213: 9162896846257574847
+    second: character_100_frog_11
+  - first:
+      213: 6210026566892085184
+    second: character_100_frog_12
+  - first:
+      213: -1747507432115571823
+    second: character_100_frog_13
+  - first:
+      213: -7044874473587169593
+    second: character_100_frog_14
+  - first:
+      213: 8516093641701571145
+    second: character_100_frog_15
+  - first:
+      213: -4010616874180868309
+    second: character_100_frog_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: character_100_frog_0
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1001
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b90c154a4a5e160800000000000000
+      internalID: 7054225416998919054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_1
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 1003
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5314e51354bebe50800000000000000
+      internalID: 6827092354082804570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_2
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 977
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08c852bb6bd1e41c0800000000000000
+      internalID: -4517640705544975232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_3
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 995
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c464480377374d9d0800000000000000
+      internalID: -2750446516664252852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_4
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 983
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c99c1218e9a23bd0800000000000000
+      internalID: -2651870416366429759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_5
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 983
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b55fafaeeb3e74880800000000000000
+      internalID: -8626676152079288997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_6
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 473
+        width: 26
+        height: 506
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a41513145958328a0800000000000000
+      internalID: -6331069775062412982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_7
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 5
+        width: 860
+        height: 969
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22066ab26e744330800000000000000
+      internalID: 3694216556849791531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_8
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 971
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb81f34ec9b189ad0800000000000000
+      internalID: -2695374016323053381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_9
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 971
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3070bd94a28c700800000000000000
+      internalID: 560744650303275946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_10
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 971
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455a2ec02459e5360800000000000000
+      internalID: 7160324568482227540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_11
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 419
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb3dab27226292f70800000000000000
+      internalID: 9162896846257574847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_12
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 335
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf575da2427e2650800000000000000
+      internalID: 6210026566892085184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_13
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 167
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193756acf3b9fb7e0800000000000000
+      internalID: -1747507432115571823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_14
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 113
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c6ae9addf39b3e90800000000000000
+      internalID: -7044874473587169593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_15
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 89
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ab5930c0e3f2670800000000000000
+      internalID: 8516093641701571145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: character_100_frog_16
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 0
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b27034cb33d6758c0800000000000000
+      internalID: -4010616874180868309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      character_100_frog_0: 7054225416998919054
+      character_100_frog_1: 6827092354082804570
+      character_100_frog_10: 7160324568482227540
+      character_100_frog_11: 9162896846257574847
+      character_100_frog_12: 6210026566892085184
+      character_100_frog_13: -1747507432115571823
+      character_100_frog_14: -7044874473587169593
+      character_100_frog_15: 8516093641701571145
+      character_100_frog_16: -4010616874180868309
+      character_100_frog_2: -4517640705544975232
+      character_100_frog_3: -2750446516664252852
+      character_100_frog_4: -2651870416366429759
+      character_100_frog_5: -8626676152079288997
+      character_100_frog_6: -6331069775062412982
+      character_100_frog_7: 3694216556849791531
+      character_100_frog_8: -2695374016323053381
+      character_100_frog_9: 560744650303275946
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

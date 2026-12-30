@@ -1866,7 +1866,7 @@ MonoBehaviour:
     bgm: {fileID: 0}
     sfx: {fileID: 0}
   - speaker: "\uC544\uCFE0\uC544"
-    dialogue: "\uB2F9\uC2E0\uC740 \uD2B8\uB799\uD130\uC5D0 \uCE58\uC77C \uAC70\uB77C\uB294
+    dialogue: "\uB2F9\uC2E0\uC740 \uD2B8\uB7ED\uC5D0 \uCE58\uC77C \uAC70\uB77C\uB294
       \uACF5\uD3EC\uB85C \uC815\uC2E0\uC744 \uC783\uC5B4 \uAC00\uAE4C\uC6B4 \uBCD1\uC6D0\uC73C\uB85C
       \uC774\uC1A1\uB418\uC5C8\uACE0"
     leftCharacter: {fileID: 0}
