@@ -625,31 +625,197 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorySystem
   storyLines:
-  - speaker: "2\uD654"
-    dialogue: "\uC0C8\uBCBD\uC5D0 \uBB3C\uAC00\uB97C \uC9C0\uB098\uB358 \uC9D0\uC218\uB808\uAC00
-      \uAE38 \uD55C\uAC00\uC6B4\uB370 \uBA48\uCDC4\uB2E4."
-    leftCharacter: {fileID: 0}
-    rightCharacter: {fileID: 0}
-    speakerPosition: 0
-    background: {fileID: -5577339666847964058, guid: 9e5cd9638ef9fa042a622358c3a78c0b, type: 3}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "\uADFC\uB370... \uC6B0\uB9AC \uD30C\uD2F0\uB294 \uACF5\uACA9\uB825\uC774
+      \uBD80\uC871\uD574!"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 2319673688234825566, guid: a5a19df2b838ce840899bbdf20147db0, type: 3}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
   - speaker: "\uC544\uCFE0\uC544"
-    dialogue: "\uC9D0\uC740 \uBB34\uC0AC\uD574. \uC0AC\uB78C\uB4E4\uC774 \uBA3C\uC800
-      \uB2E4\uB9AC\uB97C \uAC74\uB110 \uC218 \uC788\uAC8C \uD558\uC790."
-    leftCharacter: {fileID: 0}
+    dialogue: "\uADF8\uAC70 \uB9D0\uACE0\uB3C4 \uBD80\uC871\uD55C \uAC8C \uB9CE\uAC70\uB4E0?!"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
     rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
     speakerPosition: 2
-    background: {fileID: 0}
+    background: {fileID: 2319673688234825566, guid: a5a19df2b838ce840899bbdf20147db0, type: 3}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
   - speaker: "\uCE74\uC988\uB9C8"
-    dialogue: "\uC88B\uC544. \uBB3C\uAC00\uC5D0 \uC788\uB294 \uAC70\uB300 \uAC1C\uAD6C\uB9AC\uB294
-      \uC6B0\uB9AC\uAC00 \uB9E1\uB294\uB2E4."
+    dialogue: "\uBAA9\uC228 \uAC78\uACE0 \uC2F8\uC6B4\uB370 \uB300\uD55C \uBCF4\uC218\uCE58\uACE0\uB294
+      \uB108\uBB34 \uC801\uB124... \uD639\uC2DC \uBAA8\uD5D8\uAC00\uB294 \uC218\uC9C0\uC5D0
+      \uB9DE\uC9C0 \uC54A\uB294..."
     leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
-    rightCharacter: {fileID: 0}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
     speakerPosition: 1
-    background: {fileID: 0}
+    background: {fileID: 2319673688234825566, guid: a5a19df2b838ce840899bbdf20147db0, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uC544\uCFE0\uC544"
+    dialogue: "\uBAAC\uC2A4\uD130\uB4E4\uACFC \uC190\uC5D0 \uB540\uC744 \uC950\uB294
+      \uC804\uD22C\uB97C \uD558\uACE0 \uC2F6\uB2E4\uACE0 \uD55C \uAC8C \uB204\uAD70\uB370!!"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 2
+    background: {fileID: 2319673688234825566, guid: a5a19df2b838ce840899bbdf20147db0, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uC544\uCFE0\uC544"
+    dialogue: "\uC774\uB300\uB85C\uB294 \uBB34\uC77C\uD47C\uC774 \uB420 \uAC70\uC57C!
+      \uAC15\uD55C \uB3D9\uB8CC\uB97C \uBAA8\uC9D1\uD558\uC790!!"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 2
+    background: {fileID: 2319673688234825566, guid: a5a19df2b838ce840899bbdf20147db0, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "\uC5B4~ \uB204\uAC00 \uB4E4\uC5B4\uC624\uACA0\uC5B4?"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uC544\uCFE0\uC544"
+    dialogue: "\uB2F9\uC5F0\uD558\uC9C0. \uB0B4\uAC00 \uBAA8\uC9D1\uD558\uB294 \uAC78!"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 2
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "2\uD654"
+    dialogue: "\uC7A0\uC2DC\uD6C4"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 0
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "\uC548 \uC624\uB124."
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uC544\uCFE0\uC544"
+    dialogue: "\uC774\uC0C1\uD558\uB124..."
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 2
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "\uC5B4\uC774. \"\uC0C1\uAE09 \uC9C1\uC5C5 \uD55C\uC815\"\uC740 \uC5ED\uC2DC
+      \uBB34\uB9AC\uC57C. \uBAA8\uC9D1 \uC870\uAC74\uC744 \uC880 \uB0AE\uCD94\uB294
+      \uD3B8\uC774..."
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: ???
+    dialogue: "\uC2E4\uB840 \uD560\uAC8C\uC694."
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: ???
+    dialogue: "\uBAA8\uC9D1 \uC6A9\uC9C0\uB97C \uBCF4\uACE0 \uC654\uC2B5\uB2C8\uB2E4\uB9CC...
+      \uC5EC\uAE30 \uB9DE\uB098\uC694?"
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uC544\uCFE0\uC544"
+    dialogue: "\uADF8\uB7F0\uB370\uC694... \uB2F9\uC2E0\uC740?"
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 2
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: ???
+    dialogue: "\uD6D7 \uC800\uB294 \uCD5C\uC0C1\uAE09 \uC9C1\uC5C5 \uC544\uD06C \uC704\uC800\uB4DC\uB97C
+      \uC0DD\uC5C5\uC73C\uB85C \uC0BC\uACE0 \uC788\uC73C\uBA70 \uD544\uC0B4\uC758
+      \uB9C8\uBC95\uC73C\uB85C \uC0B0\uC744 \uBB34\uB108\uB728\uB9AC\uACE0, \uBC14\uC704
+      \uB610\uD55C \uBD80\uC218\uB294!!"
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uBA54\uAD6C\uBC0D"
+    dialogue: "\uD64D\uB9C8\uC871 \uC81C\uC77C\uC758 \uB9C8\uBC95\uC0AC!! \uB0B4
+      \uC774\uB984\uC740 \uBA54\uAD6C\uBC0D!!"
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uBA54\uAD6C\uBC0D"
+    dialogue: "\uC774\uB7F0 \uC6B0\uC218\uD55C \uB9C8\uBC95\uC0AC\uAC00 \uD544\uC694\uD558\uC9C0..."
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "\uC7A5\uB09C\uC774\uB77C\uBA74 \uB534 \uB370 \uAC00\uC11C \uCE58\uC138\uC694."
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    speakerPosition: 2
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uBA54\uAD6C\uBC0D"
+    dialogue: "\uC7A5\uB09C\uCE58\uB294 \uAC70 \uC544\uB0D0!"
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uC544\uCFE0\uC544"
+    dialogue: "\uC5B4\uC774. \uC774 \uC560, \uC9C4\uC9DC\uB85C \uC544\uD06C \uC704\uC800\uB4DC\uC774\uACE0,
+      \uB9C8\uB825\uB3C4 \uC0C1\uB2F9\uD55C \uC218\uC900\uC774\uC57C. \uB9CC\uC57D
+      \uC9C4\uC9DC\uB85C \uCD5C\uAC15 \uD074\uB798\uC2A4\uC758 \uB9C8\uBC95\uC744
+      \uC4F8 \uC218 \uC788\uB2E4\uBA74 \uC5C4\uCCAD\uB09C \uC77C\uC774\uB77C\uAD6C."
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 2
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uBA54\uAD6C\uBC0D"
+    dialogue: "\uC81C\uAC00 \uBCF4\uAE30\uC5D0\uB294 \uC6B0\uB9AC \uC77C\uC871 \uC774\uC678\uC758
+      \uC0AC\uB78C\uB4E4 \uC774\uB984\uC774 \uC774\uC0C1\uD569\uB2C8\uB2E4\uB9CC...
+      \uC544\uBB34\uD2BC"
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uBA54\uAD6C\uBC0D"
+    dialogue: "\uBCF4\uC5EC \uB4DC\uB9B4\uAE4C\uC694? \uC81C \uD798\uC744 \uB9D0\uC774\uC8E0."
+    leftCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 3104994857331519604, guid: aa907cc029053424e8749f34e8cb4a78, type: 3}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
   storyDialogueBox: {fileID: 553734454}
