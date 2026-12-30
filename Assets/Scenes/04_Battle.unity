@@ -136,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &140474312
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1320,29 +1320,62 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorySystem
   storyLines:
-  - speaker: "3\uD654"
-    dialogue: "\uC800\uB141 \uBB34\uB835, \uAE38\uB4DC\uC5D0 \uCC3D\uACE0 \uC8FC\uBCC0\uC5D0\uC11C
-      \uC18C\uB9AC\uAC00 \uB09C\uB2E4\uB294 \uC2E0\uACE0\uAC00 \uB4E4\uC5B4\uC654\uB2E4."
-    leftCharacter: {fileID: 0}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "'\uC544\uC544, \uC9D1\uC73C\uB85C \uB3CC\uC544\uAC00\uACE0 \uC2F6\uB2E4...!'"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
     rightCharacter: {fileID: 0}
-    speakerPosition: 0
-    background: {fileID: -5426036506911343794, guid: 98ce135515fb9494da547527dda5263b, type: 3}
+    speakerPosition: 1
+    background: {fileID: 8982743778790008255, guid: 8952b7a810bafb841a3b7ba1aa4e501a, type: 3}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
-  - speaker: "\uBA54\uAD6C\uBC0D"
-    dialogue: "\uBB38 \uB4A4\uC5D0\uC11C \uC6B8\uC74C\uC18C\uB9AC\uAC00 \uB4E4\uB824.
-      \uCC3D\uACE0 \uBC16\uC73C\uB85C \uC720\uC778\uD558\uC790."
-    leftCharacter: {fileID: 0}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "'\uBAA9\uC228\uC744 \uAC78\uC5B4\uB3C4 \uBCF4\uC218\uB294 \uC950\uAF2C\uB9AC\uC5D0
+      \uC26C\uC6B4 \uD018\uC2A4\uD2B8\uB294 \uD558\uB098\uB3C4 \uC5C6\uC5B4\uC11C
+      \uB2E4\uB978 \uC120\uD0DD\uC9C0\uB3C4 \uC5C6\uC5B4!'"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: 0}
+    speakerPosition: 1
+    background: {fileID: 0}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "'\uB9C8\uAD6C\uAC04\uC5D0\uC11C \uC9C0\uB124\uB294 \uAC83\uB3C4 \uC9C0\uCE5C\uB2E4\uACE0!'"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: 0}
+    speakerPosition: 1
+    background: {fileID: 0}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "'\uADF8\uB7F0\uB370\uB3C4 \uC800 \uC789\uC5EC\uC2E0\uC740 \uCC9C\uD558\uD0DC\uD3C9\uC774\uACE0'"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 1
+    background: {fileID: 0}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "'\uBA54\uAD6C\uBC0D\uC740 \uAC8C\uC18D \uD3ED\uB82C\uB9C8\uBC95\uB9CC
+      \uC4F0\uB2C8\uAE4C \uC790\uAFB8 \uC804\uD22C\uC911\uC5D0 \uBED7\uC5B4\uBC84\uB9AC
+      \uC796\uC544!'"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
     rightCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    speakerPosition: 1
+    background: {fileID: 0}
+    bgm: {fileID: 0}
+    sfx: {fileID: 0}
+  - speaker: "\uC544\uCFE0\uC544"
+    dialogue: "\uCE74\uC988\uB9C8, \uC65C \uADF8\uB798?"
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
     speakerPosition: 2
     background: {fileID: 0}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
-  - speaker: "\uB2E4\uD06C\uB2C8\uC2A4"
-    dialogue: "\uB4A4\uCABD \uAE38\uC740 \uBE44\uC6CC \uB480\uC5B4. \uBAA8\uB450
-      \uC900\uBE44\uB410\uC73C\uBA74 \uC2DC\uC791\uD558\uC790."
-    leftCharacter: {fileID: 4370492740861956382, guid: b1d5b16988895144a8fdc71599c21fcf, type: 3}
-    rightCharacter: {fileID: 0}
+  - speaker: "\uCE74\uC988\uB9C8"
+    dialogue: "\uC5B4\uC774, \uBA54\uAD6C\uBC0D."
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+    rightCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
     speakerPosition: 1
     background: {fileID: 0}
     bgm: {fileID: 0}
@@ -1532,7 +1565,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1729675799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2276,6 +2309,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueBox
       objectReference: {fileID: 0}
+    - target: {fileID: 8384457743140677409, guid: 931b2ea9b58d94343a3495ef093e9978, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 8525289098220025953, guid: 8a9b666ccdd343b4e891af37d052e73e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
