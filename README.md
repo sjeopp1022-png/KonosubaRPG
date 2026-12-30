@@ -4,7 +4,11 @@ Unity 6 (6000.5.x) / URP 2D 로 만드는 코노스바 팬 RPG.
 
 ## 씬 흐름
 
-`00_Boot` → `01_Title` → 게임 시작 및 로딩 → `02_Home` (오프닝 스토리) → `03_Guild` (스토리 버튼, 에피소드 선택) → `04_Battle` (에피소드 스토리, 전투) → 길드 복귀
+`00_Boot` → `01_Title` → `02_Home` → `03_Guild` → `04_Battle` → 길드 복귀
+
+- `02_Home`에서 `StoryPanel` → `TutorialPanel` → `HomePanel` 순서로 표시한다. 홈의 **길드**를 누르면 길드 씬으로 이동한다.
+- `03_Guild`의 **스토리** 목록에서 고른 에피소드 ID를 `04_Battle`로 전달한다.
+- `04_Battle`은 선택한 패널의 전투 전 대사 → 전투 → 승리·패배 후속 대사 → 길드 복귀 순서로 진행한다.
 
 일반 씬 이동은 `SceneLoader.Instance.LoadScene(SceneNames.XXX)`로 로딩 화면과 BGM을 처리한다.
 
@@ -22,8 +26,9 @@ Unity 6 (6000.5.x) / URP 2D 로 만드는 코노스바 팬 RPG.
 ## 배틀 씬 UI
 
 - `04_Battle`의 `Canvas > BattleHUD`에서 공격·스킬 버튼, HP 바, 전투 메시지와 파티 카드의 배치를 편집한다. `BattleView`의 Inspector에서 각 요소의 연결을 확인할 수 있다.
-- `Canvas > EpisodePanels`에서 에피소드별 화면을 편집하고, 각 패널의 `StorySystem > Story Lines`에서 대사를 수정한다. 마지막 대사의 **전투 시작**을 누르면 전투 HUD가 표시된다.
-- 길드에서 에피소드를 선택하거나 `04_Battle`을 직접 실행한다. 길드에서 전달받은 에피소드가 없으면 `BattleEpisodeReceiver`의 `Preview Episode Id`를 사용한다.
+- `BattleEpisodeReceiver > Episode Panels`의 각 항목에서 `Episode Id`, `Target Panel`, `Story`, `Battle Data`, `Victory Story`, `Defeat Story`를 편집한다. `Battle Data > Episode Id`는 같은 항목의 에피소드 ID와 일치해야 한다.
+- 전투 전 대사는 각 패널의 `StorySystem > Story Lines`에 저장한다. 전투 전후 모두 같은 패널의 `Story Dialogue Box`에서 재생한다.
+- 정상 진입은 `00_Boot`에서 시작해 길드의 에피소드를 선택한다. 배틀 씬에 전달된 ID가 없거나 등록된 단일 항목과 일치하지 않으면 수신기에 오류가 표시된다.
 
 ## 규칙
 

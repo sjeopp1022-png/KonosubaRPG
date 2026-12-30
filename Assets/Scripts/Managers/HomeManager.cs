@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>게임을 시작하면 홈 스토리를 재생하고 길드로 이동한다.</summary>
+/// <summary>홈 씬의 스토리, 튜토리얼, 메뉴 패널을 전환한다.</summary>
 public class HomeManager : MonoBehaviour
 {
     [Header("패널")]
@@ -15,22 +15,34 @@ public class HomeManager : MonoBehaviour
 
     private void Start()
     {
-        if (menuPanel != null)
-            menuPanel.SetActive(false);
-        if (tutorialPanel != null)
-            tutorialPanel.SetActive(false);
-        if (storyPanel != null)
-            storyPanel.SetActive(true);
-
-        if (story == null || !story.TryPlay(EndStory, "길드로 이동"))
-        {
-            Debug.LogWarning("홈 스토리를 재생할 수 없습니다. 대사와 대화창 연결을 확인하세요.", this);
+        SetPanels(showStory: true, showTutorial: false);
+        if (story != null)
+            story.StartStory();
+        else
             EndStory();
-        }
     }
 
-    public void EndStory() => OnClickGuild();
-    public void EndTutorial() => OnClickGuild();
+    public void EndStory()
+    {
+        SetPanels(showStory: false, showTutorial: true);
+
+        if (TutorialSystem.Instance != null)
+            TutorialSystem.Instance.StartTutorial();
+        else
+            EndTutorial();
+    }
+
+    public void EndTutorial() => SetPanels(showStory: false, showTutorial: false);
+
+    private void SetPanels(bool showStory, bool showTutorial)
+    {
+        if (storyPanel != null)
+            storyPanel.SetActive(showStory);
+        if (tutorialPanel != null)
+            tutorialPanel.SetActive(showTutorial);
+        if (menuPanel != null)
+            menuPanel.SetActive(!showStory && !showTutorial);
+    }
 
     public void OnClickGuild()
     {
@@ -43,7 +55,6 @@ public class HomeManager : MonoBehaviour
 
     private IEnumerator LoadGuild()
     {
-        // 스토리가 비어 있으면 홈 씬을 여는 로딩이 아직 진행 중일 수 있다.
         while (SceneLoader.Instance != null && SceneLoader.Instance.IsLoading)
             yield return null;
 

@@ -204,6 +204,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 8667917841929514091, guid: 6020b7e4f2cc54b43b0c77bb94d626a6, type: 3}
+      propertyPath: backgroundImage
+      value:
+      objectReference: {fileID: 2007603447}
+    - target: {fileID: 8667917841929514091, guid: 6020b7e4f2cc54b43b0c77bb94d626a6, type: 3}
+      propertyPath: fadeImage
+      value:
+      objectReference: {fileID: 2041000303}
     - target: {fileID: 96350405362263848, guid: 6020b7e4f2cc54b43b0c77bb94d626a6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 235
@@ -284,6 +292,9 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2007603446}
+  - {fileID: 2041000301}
+  - {fileID: 2041000311}
+  - {fileID: 2041000321}
   - {fileID: 140474312}
   - {fileID: 1427907411}
   - {fileID: 1729675801}
@@ -619,22 +630,22 @@ MonoBehaviour:
     leftCharacter: {fileID: 0}
     rightCharacter: {fileID: 0}
     speakerPosition: 0
-    background: {fileID: 0}
+    background: {fileID: -5577339666847964058, guid: 9e5cd9638ef9fa042a622358c3a78c0b, type: 3}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
   - speaker: "\uc544\ucfe0\uc544"
     dialogue: "\uc9d0\uc740 \ubb34\uc0ac\ud574. \uc0ac\ub78c\ub4e4\uc774 \uba3c\uc800 \ub2e4\ub9ac\ub97c \uac74\ub110 \uc218 \uc788\uac8c \ud558\uc790."
     leftCharacter: {fileID: 0}
-    rightCharacter: {fileID: 0}
-    speakerPosition: 0
+    rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+    speakerPosition: 2
     background: {fileID: 0}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
   - speaker: "\uce74\uc988\ub9c8"
     dialogue: "\uc88b\uc544. \ubb3c\uac00\uc5d0 \uc788\ub294 \uac70\ub300 \uac1c\uad6c\ub9ac\ub294 \uc6b0\ub9ac\uac00 \ub9e1\ub294\ub2e4."
-    leftCharacter: {fileID: 0}
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
     rightCharacter: {fileID: 0}
-    speakerPosition: 0
+    speakerPosition: 1
     background: {fileID: 0}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
@@ -686,14 +697,88 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleEpisodeReceiver
   battle: {fileID: 658716043}
-  previewEpisodeId: episode_001
   episodePanels:
   - episodeId: episode_001
     targetPanel: {fileID: 140474311}
+    story: {fileID: 1920109727}
+    battleData:
+      episodeId: episode_001
+      allyMaxHp: 64000000960000007d000000c8000000
+      allyAttack: 1e000000140000002300000019000000
+      enemyMaxHp: 500
+      enemyAttack: 40
+    victoryStory:
+    - speaker: "\uce74\uc988\ub9c8"
+      dialogue: "\ubc2d\uc740 \ubb34\uc0ac\ud574. \uae38\ub4dc\uc5d0 \ub3cc\uc544\uac00\uc11c \uc758\ub8b0\uac00 \ub05d\ub0ac\ub2e4\uace0 \uc54c\ub9ac\uc790."
+      leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+      rightCharacter: {fileID: 0}
+      speakerPosition: 1
+      background: {fileID: 0}
+      bgm: {fileID: 0}
+      sfx: {fileID: 0}
+    defeatStory:
+    - speaker: "\ub2e4\ud06c\ub2c8\uc2a4"
+      dialogue: "\ub2e4\ub4e4 \ub9c8\uc744 \ucabd\uc73c\ub85c \ubb3c\ub7ec\ub098. \uae38\ub4dc\uc5d0 \ub3cc\uc544\uac00\uc11c \ub300\ucc45\uc744 \uc138\uc6b0\uc790."
+      leftCharacter: {fileID: 4370492740861956382, guid: b1d5b16988895144a8fdc71599c21fcf, type: 3}
+      rightCharacter: {fileID: 0}
+      speakerPosition: 1
+      background: {fileID: 0}
+      bgm: {fileID: 0}
+      sfx: {fileID: 0}
   - episodeId: episode_002
     targetPanel: {fileID: 1427907410}
+    story: {fileID: 754286893}
+    battleData:
+      episodeId: episode_002
+      allyMaxHp: 64000000960000007d000000c8000000
+      allyAttack: 1e000000140000002300000019000000
+      enemyMaxHp: 500
+      enemyAttack: 40
+    victoryStory:
+    - speaker: "\uc544\ucfe0\uc544"
+      dialogue: "\ub2e4\ub9ac\uac00 \ube44\uc5c8\uc5b4. \uc9d0\uc218\ub808\ub3c4 \uc774\uc81c \uac74\ub108\uac08 \uc218 \uc788\uaca0\ub124!"
+      leftCharacter: {fileID: 0}
+      rightCharacter: {fileID: -1525225635678262793, guid: e499d1fab67bab24aa84853ba905b550, type: 3}
+      speakerPosition: 2
+      background: {fileID: 0}
+      bgm: {fileID: 0}
+      sfx: {fileID: 0}
+    defeatStory:
+    - speaker: "\uce74\uc988\ub9c8"
+      dialogue: "\ub2e4\ub9ac\ub294 \uc7a0\uc2dc \ub9c9\uc544 \ub450\uc790. \uae38\ub4dc\uc5d0 \ub3cc\uc544\uac00 \uc9c0\uc6d0\uc744 \uc694\uccad\ud558\uc790."
+      leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
+      rightCharacter: {fileID: 0}
+      speakerPosition: 1
+      background: {fileID: 0}
+      bgm: {fileID: 0}
+      sfx: {fileID: 0}
   - episodeId: episode_003
     targetPanel: {fileID: 1729675798}
+    story: {fileID: 1506933528}
+    battleData:
+      episodeId: episode_003
+      allyMaxHp: 64000000960000007d000000c8000000
+      allyAttack: 1e000000140000002300000019000000
+      enemyMaxHp: 500
+      enemyAttack: 40
+    victoryStory:
+    - speaker: "\uba54\uad6c\ubc0d"
+      dialogue: "\ucc3d\uace0 \uc548\uc740 \uc870\uc6a9\ud574\uc84c\uc5b4. \uc774\uc81c \ubb38\uc744 \ub2e4\uc2dc \uc7a0\uac00\ub3c4 \ub418\uaca0\ub124."
+      leftCharacter: {fileID: 0}
+      rightCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+      speakerPosition: 2
+      background: {fileID: 0}
+      bgm: {fileID: 0}
+      sfx: {fileID: 0}
+    defeatStory:
+    - speaker: "\ub2e4\ud06c\ub2c8\uc2a4"
+      dialogue: "\ucc3d\uace0 \ubb38\uc740 \ub2eb\uc544 \ub480\uc5b4. \uc9c0\uae08\uc740 \uae38\ub4dc\ub85c \ubb3c\ub7ec\ub098\uc790."
+      leftCharacter: {fileID: 4370492740861956382, guid: b1d5b16988895144a8fdc71599c21fcf, type: 3}
+      rightCharacter: {fileID: 0}
+      speakerPosition: 1
+      background: {fileID: 0}
+      bgm: {fileID: 0}
+      sfx: {fileID: 0}
 --- !u!1 &1427907410
 GameObject:
   m_ObjectHideFlags: 0
@@ -825,22 +910,22 @@ MonoBehaviour:
     leftCharacter: {fileID: 0}
     rightCharacter: {fileID: 0}
     speakerPosition: 0
-    background: {fileID: 0}
+    background: {fileID: -5426036506911343794, guid: 98ce135515fb9494da547527dda5263b, type: 3}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
   - speaker: "\uba54\uad6c\ubc0d"
     dialogue: "\ubb38 \ub4a4\uc5d0\uc11c \uc6b8\uc74c\uc18c\ub9ac\uac00 \ub4e4\ub824. \ucc3d\uace0 \ubc16\uc73c\ub85c \uc720\uc778\ud558\uc790."
     leftCharacter: {fileID: 0}
-    rightCharacter: {fileID: 0}
-    speakerPosition: 0
+    rightCharacter: {fileID: -3098845853007570406, guid: 69a93daaac9b9ee47924d1cd1c17f32a, type: 3}
+    speakerPosition: 2
     background: {fileID: 0}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
   - speaker: "\ub2e4\ud06c\ub2c8\uc2a4"
     dialogue: "\ub4a4\ucabd \uae38\uc740 \ube44\uc6cc \ub480\uc5b4. \ubaa8\ub450 \uc900\ube44\ub410\uc73c\uba74 \uc2dc\uc791\ud558\uc790."
-    leftCharacter: {fileID: 0}
+    leftCharacter: {fileID: 4370492740861956382, guid: b1d5b16988895144a8fdc71599c21fcf, type: 3}
     rightCharacter: {fileID: 0}
-    speakerPosition: 0
+    speakerPosition: 1
     background: {fileID: 0}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
@@ -1301,22 +1386,22 @@ MonoBehaviour:
     leftCharacter: {fileID: 0}
     rightCharacter: {fileID: 0}
     speakerPosition: 0
-    background: {fileID: 0}
+    background: {fileID: 7841040326136251046, guid: 4a05b4347789c7b4e84fcb00804dbed4, type: 3}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
   - speaker: "\uce74\uc988\ub9c8"
     dialogue: "\ubc1c\uc790\uad6d\uc774 \ubc2d \ub4a4\ucabd\uc73c\ub85c \uc774\uc5b4\uc838. \uc5ec\uae30\uc11c\ubd80\ud130\ub294 \uac19\uc774 \uc6c0\uc9c1\uc774\uc790."
-    leftCharacter: {fileID: 0}
+    leftCharacter: {fileID: 1093741205023903773, guid: ad76ce59957774440aa2afc90c04b261, type: 3}
     rightCharacter: {fileID: 0}
-    speakerPosition: 0
+    speakerPosition: 1
     background: {fileID: 0}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
   - speaker: "\ub2e4\ud06c\ub2c8\uc2a4"
     dialogue: "\uac70\ub300 \uac1c\uad6c\ub9ac\uac00 \uc628\ub2e4. \ub0b4\uac00 \uc55e\uc5d0 \uc124\uac8c!"
-    leftCharacter: {fileID: 0}
+    leftCharacter: {fileID: 4370492740861956382, guid: b1d5b16988895144a8fdc71599c21fcf, type: 3}
     rightCharacter: {fileID: 0}
-    speakerPosition: 0
+    speakerPosition: 1
     background: {fileID: 0}
     bgm: {fileID: 0}
     sfx: {fileID: 0}
@@ -1486,7 +1571,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1518,6 +1603,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 8774783882690254362, guid: 0011c700d0b6f2f4ea0817509d90301e, type: 3}
+      propertyPath: leftCharacter
+      value:
+      objectReference: {fileID: 2041000313}
+    - target: {fileID: 8774783882690254362, guid: 0011c700d0b6f2f4ea0817509d90301e, type: 3}
+      propertyPath: rightCharacter
+      value:
+      objectReference: {fileID: 2041000323}
     - target: {fileID: 7483454014916764296, guid: 0011c700d0b6f2f4ea0817509d90301e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 235
@@ -5684,6 +5777,228 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\ucde8\uc18c"
+--- !u!1 &2041000300
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2041000301}
+  - component: {fileID: 2041000302}
+  - component: {fileID: 2041000303}
+  m_Layer: 5
+  m_Name: StoryFade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2041000301
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041000300}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 224466880}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2041000302
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041000300}
+  m_CullTransparentMesh: 1
+--- !u!114 &2041000303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041000300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2041000310
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2041000311}
+  - component: {fileID: 2041000312}
+  - component: {fileID: 2041000313}
+  m_Layer: 5
+  m_Name: StoryLeftCharacter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &2041000311
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041000310}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 224466880}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.08, y: 0.18}
+  m_AnchorMax: {x: 0.48, y: 0.94}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2041000312
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041000310}
+  m_CullTransparentMesh: 1
+--- !u!114 &2041000313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041000310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2041000320
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2041000321}
+  - component: {fileID: 2041000322}
+  - component: {fileID: 2041000323}
+  m_Layer: 5
+  m_Name: StoryRightCharacter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &2041000321
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041000320}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 224466880}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.52, y: 0.18}
+  m_AnchorMax: {x: 0.92, y: 0.94}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2041000322
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041000320}
+  m_CullTransparentMesh: 1
+--- !u!114 &2041000323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041000320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

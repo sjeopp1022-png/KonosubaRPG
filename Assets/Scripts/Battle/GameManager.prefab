@@ -60,10 +60,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleManager
   view: {fileID: 0}
-  allyMaxHP: 64000000960000007d000000c8000000
-  allyAttack: 1e000000140000002300000019000000
-  enemyMaxHP: 500
-  enemyAttack: 40
 --- !u!114 &3704881385967480948
 MonoBehaviour:
   m_ObjectHideFlags: 0

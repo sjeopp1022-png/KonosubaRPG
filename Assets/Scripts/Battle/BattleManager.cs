@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,17 +12,12 @@ public class BattleManager : MonoBehaviour
 {
     [SerializeField] private BattleView view;
 
-    [Header("스탯 (카즈마, 아쿠아, 메구밍, 다크니스 순서)")]
-    public int[] allyMaxHP = { 120, 150, 100, 250 };
-    public int[] allyAttack = { 30, 20, 35, 25 };
-    public int enemyMaxHP = 1000;
-    public int enemyAttack = 40;
-
-    [Header("전투 종료 후")]
-    [SerializeField] private bool returnToGuildAfterBattle = true;
-    [SerializeField] private float returnDelay = 2.5f;
+    [SerializeField, Min(0)] private float resultDisplayDelay = 2.5f;
 
     private readonly BattleState state = new BattleState();
+    private readonly int[] allyAttack = new int[BattleDefs.PartySize];
+    private int enemyAttack;
+    private Action<BattleResult> onFinished;
     private bool started;
 
     private void Awake()
@@ -30,7 +26,7 @@ public class BattleManager : MonoBehaviour
             view.gameObject.SetActive(false);
     }
 
-    public void BeginBattle()
+    public void BeginBattle(EpisodeBattleData battleData, Action<BattleResult> finished)
     {
         if (started || !isActiveAndEnabled)
             return;
@@ -41,7 +37,14 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        InitState();
+        if (battleData == null || !battleData.IsConfigured)
+        {
+            Debug.LogError("BattleManager에 유효한 전투 데이터가 전달되지 않았습니다.", this);
+            return;
+        }
+
+        InitState(battleData);
+        onFinished = finished;
         started = true;
         view.Bind(this);
         Refresh("* 전투 시작! " + BattleDefs.Names[state.current] + "의 행동을 선택하세요.");
@@ -54,22 +57,18 @@ public class BattleManager : MonoBehaviour
             view.Unbind(this);
     }
 
-    private void InitState()
+    private void InitState(EpisodeBattleData battleData)
     {
         for (int i = 0; i < BattleDefs.PartySize; i++)
         {
-            state.maxHp[i] = StatOrDefault(allyMaxHP, i, 100);
+            state.maxHp[i] = battleData.GetAllyMaxHp(i);
             state.hp[i] = state.maxHp[i];
+            allyAttack[i] = battleData.GetAllyAttack(i);
         }
 
-        state.enemyMaxHp = Mathf.Max(1, enemyMaxHP);
+        enemyAttack = battleData.EnemyAttack;
+        state.enemyMaxHp = battleData.EnemyMaxHp;
         state.enemyHp = state.enemyMaxHp;
-    }
-
-    // 배열이 비었거나 짧으면 기본값, 0 이하면 1 로 보정
-    private static int StatOrDefault(int[] values, int index, int fallback)
-    {
-        return values != null && index < values.Length ? Mathf.Max(1, values[index]) : fallback;
     }
 
     // ======================== 입력 ========================
@@ -196,7 +195,7 @@ public class BattleManager : MonoBehaviour
 
     private int AttackPower(int index)
     {
-        int power = StatOrDefault(allyAttack, index, 20);
+        int power = allyAttack[index];
         float boost = state.attackBoost > 0 ? BattleDefs.AttackBoostRate : 1f;
         return Mathf.RoundToInt(power * boost);
     }
@@ -276,7 +275,7 @@ public class BattleManager : MonoBehaviour
             if (state.hp[i] > 0)
                 alive.Add(i);
 
-        return alive.Count == 0 ? -1 : alive[Random.Range(0, alive.Count)];
+        return alive.Count == 0 ? -1 : alive[UnityEngine.Random.Range(0, alive.Count)];
     }
 
     private int EnemyDamage(int target)
@@ -311,6 +310,9 @@ public class BattleManager : MonoBehaviour
 
     private bool CheckEnd()
     {
+        if (state.ended)
+            return true;
+
         if (state.enemyHp > 0 && state.AnyAllyAlive())
             return false;
 
@@ -318,24 +320,24 @@ public class BattleManager : MonoBehaviour
         state.busy = false;
         state.selecting = false;
 
-        Refresh(state.enemyHp == 0
+        BattleResult result = state.enemyHp == 0 ? BattleResult.Victory : BattleResult.Defeat;
+        Refresh(result == BattleResult.Victory
             ? "* VICTORY! 전투에서 승리했습니다!"
             : "* DEFEAT! 전투에서 패배했습니다.");
 
-        if (returnToGuildAfterBattle)
-            StartCoroutine(ReturnToGuild());
+        StartCoroutine(ReportResult(result));
 
         return true;
     }
 
-    private IEnumerator ReturnToGuild()
+    private IEnumerator ReportResult(BattleResult result)
     {
-        yield return new WaitForSecondsRealtime(returnDelay);
+        yield return new WaitForSecondsRealtime(resultDisplayDelay);
 
-        if (SceneLoader.Instance != null)
-            SceneLoader.Instance.LoadScene(SceneNames.Guild);
-        else
-            UnityEngine.SceneManagement.SceneManager.LoadScene(SceneNames.Guild);
+        view.gameObject.SetActive(false);
+        Action<BattleResult> finished = onFinished;
+        onFinished = null;
+        finished?.Invoke(result);
     }
 
     // ======================== 화면 ========================

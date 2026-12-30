@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>홈과 에피소드 패널의 대사 진행.</summary>
@@ -15,6 +16,7 @@ public class StorySystem : MonoBehaviour
     public HomeManager homeManager;
 
     private int currentIndex;
+    private IReadOnlyList<StoryData> currentLines;
     private Action onFinished;
     private string finalButtonText;
     private bool playing;
@@ -33,20 +35,25 @@ public class StorySystem : MonoBehaviour
 
     public void StartStory()
     {
-        if (!TryPlay(null) && homeManager != null)
+        if (playing)
+            return;
+
+        if (!TryPlay(null, "튜토리얼 시작") && homeManager != null)
             homeManager.EndStory();
     }
 
     public bool TryPlay(Action finished, string completionLabel = "다음")
+        => TryPlay(storyLines, finished, completionLabel);
+
+    public bool TryPlay(IReadOnlyList<StoryData> lines, Action finished, string completionLabel = "다음")
     {
         DialogueSystem dialogue = DialogueSystem.Instance;
-        if (!isActiveAndEnabled || storyLines == null || storyLines.Count == 0 ||
-            storyDialogueBox == null || storyDialogueBox.nextButton == null || dialogue == null)
+        if (playing || !isActiveAndEnabled || lines == null || lines.Count == 0 || lines.Any(line => line == null) ||
+            storyDialogueBox == null || storyDialogueBox.dialogueText == null ||
+            storyDialogueBox.nextButton == null || dialogue == null)
             return false;
 
-        if (playing)
-            return true;
-
+        currentLines = lines;
         currentIndex = 0;
         onFinished = finished;
         finalButtonText = completionLabel;
@@ -64,7 +71,7 @@ public class StorySystem : MonoBehaviour
 
         currentIndex++;
 
-        if (currentIndex >= storyLines.Count)
+        if (currentIndex >= currentLines.Count)
         {
             FinishStory();
             return;
@@ -75,10 +82,10 @@ public class StorySystem : MonoBehaviour
 
     private void ShowCurrentLine()
     {
-        StoryData data = storyLines[currentIndex];
+        StoryData data = currentLines[currentIndex];
 
         if (storyDialogueBox.nextLabel != null)
-            storyDialogueBox.nextLabel.text = currentIndex == storyLines.Count - 1 ? finalButtonText : "다음";
+            storyDialogueBox.nextLabel.text = currentIndex == currentLines.Count - 1 ? finalButtonText : "다음";
 
         if (BackgroundManager.Instance != null)
             BackgroundManager.Instance.ChangeBackground(data.background);
@@ -124,9 +131,15 @@ public class StorySystem : MonoBehaviour
     private void FinishStory()
     {
         playing = false;
+        currentLines = null;
 
-        if (DialogueSystem.Instance != null)
-            DialogueSystem.Instance.HideDialogue();
+        DialogueSystem dialogue = DialogueSystem.Instance;
+        if (dialogue != null)
+        {
+            dialogue.HideDialogue();
+            dialogue.SetNextAction(null);
+            dialogue.SetDialogueBox(null);
+        }
 
         if (CharacterManager.Instance != null)
             CharacterManager.Instance.HideAll();
