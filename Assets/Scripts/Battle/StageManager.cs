@@ -1,32 +1,40 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>스테이지별 출전 가능 캐릭터 조회.</summary>
 public class StageManager : MonoBehaviour
 {
-    public GameData gameData; // GameData 연결용
+    public GameData gameData;
 
-    void Start()
+    [Header("디버그")]
+    [Tooltip("비어 있지 않으면 시작 시 해당 스테이지의 출전 가능 캐릭터를 로그로 출력")]
+    [SerializeField] private string debugStageId = "";
+
+    private void Awake()
     {
-        // 예시: 스테이지 2를 골랐을 때 출전 가능한 캐릭터 확인해보기
-        List<CharacterData> availableChars = GetPlayableCharactersForStage("stage_2");
-        Debug.Log("--- 스테이지 2 출전 가능 캐릭터 ---");
-        foreach (var character in availableChars)
-        {
+        if (gameData == null)
+            gameData = FindAnyObjectByType<GameData>();
+    }
+
+    private void Start()
+    {
+        if (string.IsNullOrEmpty(debugStageId))
+            return;
+
+        Debug.Log($"--- {debugStageId} 출전 가능 캐릭터 ---");
+
+        foreach (CharacterData character in GetPlayableCharactersForStage(debugStageId))
             Debug.Log(character.characterName);
-        }
     }
 
     public List<CharacterData> GetPlayableCharactersForStage(string stageId)
     {
-        List<CharacterData> playableList = new List<CharacterData>();
-
-        foreach (var member in gameData.partyMembers.Values)
+        if (gameData == null)
         {
-            if (member.allowedStages.Contains(stageId))
-            {
-                playableList.Add(member);
-            }
+            Debug.LogWarning("[StageManager] GameData 를 찾을 수 없습니다.");
+            return new List<CharacterData>();
         }
-        return playableList;
+
+        return gameData.GetPlayableCharactersForStage(stageId);
     }
 }

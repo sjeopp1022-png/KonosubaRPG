@@ -1,21 +1,5 @@
-using UnityEngine;
-
-public class LoadingCanvasManager : MonoBehaviour
+/// <summary>로딩 캔버스를 씬 이동 후에도 유지하기 위한 컴포넌트.</summary>
+public class LoadingCanvasManager : Singleton<LoadingCanvasManager>
 {
-    public static LoadingCanvasManager Instance;
-
-
-    private void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
+    protected override bool Persistent => true;
 }

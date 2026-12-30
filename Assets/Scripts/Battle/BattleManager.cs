@@ -1,89 +1,344 @@
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.EventSystems;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
+/// <summary>
+/// 턴제 전투 진행 규칙.
+/// 아군 4명이 순서대로 행동(공격/스킬) → 적 턴 → 다음 라운드.
+/// UI 는 BattleView, 값은 BattleState, 상수/표시 데이터는 BattleDefs 에 있다.
+/// </summary>
 public class BattleManager : MonoBehaviour
 {
-    public Sprite battleBackground;
-    public Sprite[] allySprites = new Sprite[4];
-    public Sprite enemySprite;
-    public Font customFont;
-    public int[] allyMaxHP = {120,150,100,250};
-    public int[] allyAttack = {30,20,35,25};
-    public int enemyMaxHP = 1000, enemyAttack = 40;
-    readonly string[] names = {"카즈마","아쿠아","메구밍","다크니스"};
-    readonly string[] attacks = {"저격","크리에이트 워터","강타","베기"};
-    readonly string[] skills = {"스틸","화조풍월","폭렬 마법","디코이"};
-    readonly string[] descriptions = {"적 공격력 30% 감소 (2턴)","전체 HP 20% 회복 / 공격력 20% 증가 (2턴)","광역 피해 500% + 사용마다 100% 증가 / 2턴 행동 불가","받는 피해 50% 감소 / 도발 (2턴)"};
-    readonly Color[] colors = {new Color(.45f,.85f,.4f),new Color(.35f,.75f,1),new Color(1,.35f,.35f),new Color(1,.8f,.3f)};
-    int[] hp = new int[4], cd = new int[4];
-    int enemyHP, current, round=1, weaken, boost, guard, rest, explosions;
-    bool busy, ended, selecting, chosenSkill;
-    Font font;
-    RectTransform root;
-    Text log, roundText, enemyText, skillText, attackText, detail;
-    Text[] stats = new Text[4];
-    Image[] bars = new Image[4], portraits = new Image[4], borders = new Image[4];
-    Image enemyBar;
-    Button attackButton, skillButton, enemyButton, cancelButton;
-    Color black = new Color(.025f,.025f,.035f,.96f);
+    [SerializeField] private BattleView view;
 
-    void Start(){
-        for(int i=0;i<4;i++) hp[i]=MaxHP(i);
-        enemyHP=Mathf.Max(1,enemyMaxHP);
-        font=customFont;
-        if(font==null){try{font=Font.CreateDynamicFontFromOSFont(new string[]{"Malgun Gothic","맑은 고딕","Arial"},32);}catch(System.Exception){}}
-        if(font==null) font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        Build(); Refresh(); log.text="* 전투 시작! 카즈마의 행동을 선택하세요.";
+    [Header("스탯 (카즈마, 아쿠아, 메구밍, 다크니스 순서)")]
+    public int[] allyMaxHP = { 120, 150, 100, 250 };
+    public int[] allyAttack = { 30, 20, 35, 25 };
+    public int enemyMaxHP = 1000;
+    public int enemyAttack = 40;
+
+    [Header("전투 종료 후")]
+    [SerializeField] private bool returnToGuildAfterBattle = true;
+    [SerializeField] private float returnDelay = 2.5f;
+
+    private readonly BattleState state = new BattleState();
+    private bool started;
+
+    private void Awake()
+    {
+        if (view != null)
+            view.gameObject.SetActive(false);
     }
-    int MaxHP(int i){return allyMaxHP!=null && i<allyMaxHP.Length ? Mathf.Max(1,allyMaxHP[i]):100;}
-    int Power(int i){int a=allyAttack!=null && i<allyAttack.Length?Mathf.Max(1,allyAttack[i]):20;return Mathf.RoundToInt(a*(boost>0?1.2f:1f));}
-    RectTransform Node(string name,Transform parent,float x,float y,float w,float h){
-        var go=new GameObject(name,typeof(RectTransform)); var r=go.GetComponent<RectTransform>();r.SetParent(parent,false);r.anchorMin=r.anchorMax=new Vector2(0,1);r.pivot=new Vector2(0,1);r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(w,h);return r;
-    }
-    Image Panel(string name,Transform p,float x,float y,float w,float h,Color c){var r=Node(name,p,x,y,w,h);var im=r.gameObject.AddComponent<Image>();im.color=c;im.raycastTarget=false;return im;}
-    Text Label(Transform p,float x,float y,float w,float h,string s,int size,Color c,TextAnchor align=TextAnchor.MiddleLeft){var r=Node("Text",p,x,y,w,h);var t=r.gameObject.AddComponent<Text>();t.font=font;t.fontSize=size;t.color=c;t.alignment=align;t.text=s;t.raycastTarget=false;return t;}
-    Image Picture(Transform p,float x,float y,float w,float h,Sprite sprite){var im=Panel("Sprite",p,x,y,w,h,sprite==null?new Color(.2f,.2f,.2f):Color.white);im.sprite=sprite;im.preserveAspect=true;return im;}
-    Button MakeButton(Transform p,float x,float y,float w,float h,string s,System.Action action,out Text t){var im=Panel("Button",p,x,y,w,h,Color.white);im.raycastTarget=true;Panel("Inside",im.transform,4,4,w-8,h-8,black);var b=im.gameObject.AddComponent<Button>();b.targetGraphic=im;b.onClick.AddListener(()=>action());t=Label(im.transform,8,0,w-16,h,s,34,Color.white,TextAnchor.MiddleCenter);return b;}
-    void Build(){
-        var go=new GameObject("BattleCanvas",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));root=go.GetComponent<RectTransform>();var canvas=go.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;var scaler=go.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(2560,1440);scaler.matchWidthOrHeight=.5f;
-        if(FindObjectOfType<EventSystem>()==null){var es=new GameObject("EventSystem",typeof(EventSystem));
-#if ENABLE_INPUT_SYSTEM
-            es.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
-#else
-            es.AddComponent<StandaloneInputModule>();
-#endif
+
+    public void BeginBattle()
+    {
+        if (started || !isActiveAndEnabled)
+            return;
+
+        if (view == null || !view.IsConfigured)
+        {
+            Debug.LogError("BattleManager의 BattleView와 UI 연결을 확인하세요.", this);
+            return;
         }
-        var bg=Panel("Background",root,0,0,2560,1440,battleBackground==null?Color.black:Color.white);bg.sprite=battleBackground;bg.rectTransform.anchorMin=Vector2.zero;bg.rectTransform.anchorMax=Vector2.one;bg.rectTransform.offsetMin=bg.rectTransform.offsetMax=Vector2.zero;
-        roundText=Label(root,0,15,2560,65,"",42,Color.white,TextAnchor.MiddleCenter);
-        for(int i=0;i<4;i++){
-            portraits[i]=Picture(root,110+(i%2)*450,100+(i/2)*390,400,365,allySprites!=null && i<allySprites.Length?allySprites[i]:null);
-            float x=35+i*630; borders[i]=Panel("Party Border",root,x,1120,600,190,Color.white);var inside=Panel("Party",borders[i].transform,5,5,590,180,black);
-            Picture(inside.transform,15,15,110,110,allySprites!=null && i<allySprites.Length?allySprites[i]:null);
-            Label(inside.transform,145,10,420,60,names[i],40,colors[i]);stats[i]=Label(inside.transform,145,70,430,65,"",30,Color.white);
-            Panel("HP Back",inside.transform,20,145,550,24,new Color(.4f,.12f,.12f));bars[i]=Panel("HP",inside.transform,20,145,550,24,Color.green);
+
+        InitState();
+        started = true;
+        view.Bind(this);
+        Refresh("* 전투 시작! " + BattleDefs.Names[state.current] + "의 행동을 선택하세요.");
+        view.gameObject.SetActive(true);
+    }
+
+    private void OnDestroy()
+    {
+        if (started && view != null)
+            view.Unbind(this);
+    }
+
+    private void InitState()
+    {
+        for (int i = 0; i < BattleDefs.PartySize; i++)
+        {
+            state.maxHp[i] = StatOrDefault(allyMaxHP, i, 100);
+            state.hp[i] = state.maxHp[i];
         }
-        var enemy=Picture(root,1510,110,850,680,enemySprite);enemy.raycastTarget=true;enemyButton=enemy.gameObject.AddComponent<Button>();enemyButton.targetGraphic=enemy;enemyButton.onClick.AddListener(TargetEnemy);
-        Panel("Enemy HP Back",root,1570,810,730,24,new Color(.4f,.12f,.12f));enemyBar=Panel("Enemy HP",root,1570,810,730,24,Color.green);enemyText=Label(root,1510,840,850,65,"",34,Color.white,TextAnchor.MiddleCenter);
-        var frame=Panel("Message Border",root,35,900,2490,205,Color.white);var box=Panel("Message",frame.transform,5,5,2480,195,black);log=Label(box.transform,25,5,2400,80,"",40,Color.white);detail=Label(box.transform,25,85,2400,85,"",30,Color.white);
-        var commands=Panel("Command Border",root,35,1325,2490,95,Color.white);
-        var commandArea=Panel("Command Area",commands.transform,5,5,2480,85,black);
-        attackButton=MakeButton(commandArea.transform,20,10,790,65,"",()=>Choose(false),out attackText);skillButton=MakeButton(commandArea.transform,845,10,790,65,"",()=>Choose(true),out skillText);Text unused;cancelButton=MakeButton(commandArea.transform,1670,10,790,65,"취소",()=>{selecting=false;log.text="* 행동을 선택하세요.";Refresh();},out unused);
+
+        state.enemyMaxHp = Mathf.Max(1, enemyMaxHP);
+        state.enemyHp = state.enemyMaxHp;
     }
-    void Refresh(){
-        roundText.text="ROUND "+round.ToString("00");
-        for(int i=0;i<4;i++){stats[i].text=hp[i]+" / "+MaxHP(i)+" HP"+(hp[i]==0?"  DOWN":i==2&&rest>0?"  휴식 "+rest:"");bars[i].rectTransform.sizeDelta=new Vector2(550f*hp[i]/MaxHP(i),24);portraits[i].color=hp[i]==0||i==2&&rest>0?Color.gray:Color.white;borders[i].color=!busy&&!ended&&i==current?colors[i]:Color.white;}
-        enemyBar.rectTransform.sizeDelta=new Vector2(730f*enemyHP/Mathf.Max(1,enemyMaxHP),24);enemyText.text="ENEMY  "+enemyHP+" / "+enemyMaxHP+(weaken>0?"  ATK DOWN":"");
-        int c=Mathf.Clamp(current,0,3);attackText.text=attacks[c];skillText.text=skills[c]+(cd[c]>0?" ("+cd[c]+"턴)":"");detail.text=ended?"":descriptions[c]+"  |  쿨타임 3턴";attackButton.interactable=!busy&&!ended&&!selecting;skillButton.interactable=!busy&&!ended&&!selecting&&cd[c]==0;enemyButton.interactable=selecting&&!busy&&!ended;cancelButton.gameObject.SetActive(selecting);
+
+    // 배열이 비었거나 짧으면 기본값, 0 이하면 1 로 보정
+    private static int StatOrDefault(int[] values, int index, int fallback)
+    {
+        return values != null && index < values.Length ? Mathf.Max(1, values[index]) : fallback;
     }
-    void Choose(bool skill){if(busy||ended||selecting||(skill&&cd[current]>0))return;chosenSkill=skill;if(!skill||current==0||current==2){selecting=true;log.text="* 오른쪽 적을 클릭하세요.";Refresh();}else StartCoroutine(Act(skill));}
-    void TargetEnemy(){if(selecting&&!busy&&!ended){selecting=false;StartCoroutine(Act(chosenSkill));}}
-    IEnumerator Act(bool skill){busy=true;int i=current;int damage=0;string msg=names[i]+"의 "+(skill?skills[i]:attacks[i])+"!";
-        if(!skill){if(i==3)msg+=" MISS!";else damage=Power(i);}else{cd[i]=3;switch(i){case 0:weaken=2;msg+=" 적 공격력 감소!";break;case 1:boost=2;for(int j=0;j<4;j++)if(hp[j]>0)hp[j]=Mathf.Min(MaxHP(j),hp[j]+Mathf.RoundToInt(MaxHP(j)*.2f));msg+=" 전체 회복 및 공격력 증가!";break;case 2:damage=Power(i)*(5+explosions++);rest=3;break;case 3:guard=2;msg+=" 방어 강화 및 도발!";break;}}
-        enemyHP=Mathf.Max(0,enemyHP-damage);if(damage>0)msg+=" "+damage+" 피해!";log.text="* "+msg;Refresh();yield return new WaitForSeconds(.8f);if(CheckEnd())yield break;current++;yield return Advance();
+
+    // ======================== 입력 ========================
+
+    public void ChooseAttack() => Choose(false);
+    public void ChooseSkill() => Choose(true);
+
+    private void Choose(bool useSkill)
+    {
+        if (!started || !isActiveAndEnabled || state.busy || state.ended || state.selecting)
+            return;
+
+        if (useSkill && state.cooldown[state.current] > 0)
+            return;
+
+        state.chosenSkill = useSkill;
+
+        // 일반 공격, 카즈마/메구밍 스킬은 적을 클릭해서 대상 지정
+        bool needsTarget = !useSkill || state.current == BattleDefs.Kazuma || state.current == BattleDefs.Megumin;
+
+        if (needsTarget)
+        {
+            state.selecting = true;
+            Refresh("* 오른쪽 적을 클릭하세요.");
+        }
+        else
+        {
+            StartCoroutine(Act(useSkill));
+        }
     }
-    IEnumerator Advance(){while(current<4&&(hp[current]==0||(current==2&&rest>0)))current++;if(current>=4){yield return EnemyTurn();yield break;}busy=false;log.text="* "+names[current]+"의 행동을 선택하세요.";Refresh();}
-    IEnumerator EnemyTurn(){busy=true;log.text="* 적의 턴!";Refresh();yield return new WaitForSeconds(.6f);var alive=new System.Collections.Generic.List<int>();for(int i=0;i<4;i++)if(hp[i]>0)alive.Add(i);if(alive.Count==0){CheckEnd();yield break;}int target=guard>0&&hp[3]>0?3:alive[Random.Range(0,alive.Count)];int damage=Mathf.Max(1,Mathf.RoundToInt(enemyAttack*(weaken>0?.7f:1f)*(target==3&&guard>0?.5f:1f)));hp[target]=Mathf.Max(0,hp[target]-damage);log.text="* "+names[target]+"에게 "+damage+" 피해!";Refresh();yield return new WaitForSeconds(.8f);if(CheckEnd())yield break;for(int i=0;i<4;i++)cd[i]=Mathf.Max(0,cd[i]-1);weaken=Mathf.Max(0,weaken-1);boost=Mathf.Max(0,boost-1);guard=Mathf.Max(0,guard-1);rest=Mathf.Max(0,rest-1);round++;current=0;yield return Advance();}
-    bool CheckEnd(){bool alive=false;foreach(int h in hp)if(h>0)alive=true;if(enemyHP>0&&alive)return false;ended=true;busy=false;selecting=false;log.text=enemyHP==0?"* VICTORY! 전투에서 승리했습니다!":"* DEFEAT! 전투에서 패배했습니다.";Refresh();return true;}
+
+    public void CancelSelection()
+    {
+        if (!started || !isActiveAndEnabled || !state.selecting)
+            return;
+
+        state.selecting = false;
+        Refresh("* 행동을 선택하세요.");
+    }
+
+    public void TargetEnemy()
+    {
+        if (!started || !isActiveAndEnabled || !state.selecting || state.busy || state.ended)
+            return;
+
+        state.selecting = false;
+        StartCoroutine(Act(state.chosenSkill));
+    }
+
+    // ======================== 아군 행동 ========================
+
+    private IEnumerator Act(bool useSkill)
+    {
+        state.busy = true;
+
+        int actor = state.current;
+        string message = BattleDefs.Names[actor] + "의 " + (useSkill ? BattleDefs.Skills[actor] : BattleDefs.Attacks[actor]) + "!";
+        int damage = 0;
+
+        if (useSkill)
+            damage = UseSkill(actor, ref message);
+        else if (actor == BattleDefs.Darkness)
+            message += " MISS!"; // 다크니스의 공격은 항상 빗나간다.
+        else
+            damage = AttackPower(actor);
+
+        state.enemyHp = Mathf.Max(0, state.enemyHp - damage);
+
+        if (damage > 0)
+            message += " " + damage + " 피해!";
+
+        Refresh("* " + message);
+        yield return new WaitForSecondsRealtime(BattleDefs.ActionDelay);
+
+        if (CheckEnd())
+            yield break;
+
+        state.current++;
+        yield return ResolveTurns();
+    }
+
+    /// <summary>스킬 효과를 적용하고, 적에게 준 피해량을 돌려준다.</summary>
+    private int UseSkill(int actor, ref string message)
+    {
+        state.cooldown[actor] = BattleDefs.SkillCooldown;
+
+        switch (actor)
+        {
+            case BattleDefs.Kazuma: // 스틸: 적 공격력 감소
+                state.enemyAttackDown = BattleDefs.EffectTurns;
+                message += " 적 공격력 감소!";
+                return 0;
+
+            case BattleDefs.Aqua: // 화조풍월: 전체 회복 + 공격력 증가
+                state.attackBoost = BattleDefs.EffectTurns;
+                HealParty(BattleDefs.AquaHealRate);
+                message += " 전체 회복 및 공격력 증가!";
+                return 0;
+
+            case BattleDefs.Megumin: // 폭렬 마법: 사용할수록 강해지고, 이후 휴식
+                state.meguminRest = BattleDefs.MeguminRestTurns;
+                return AttackPower(actor) * (BattleDefs.ExplosionBaseRate + state.explosions++);
+
+            case BattleDefs.Darkness: // 디코이: 도발 + 피해 감소
+                state.taunt = BattleDefs.EffectTurns;
+                message += " 방어 강화 및 도발!";
+                return 0;
+        }
+
+        return 0;
+    }
+
+    private void HealParty(float rate)
+    {
+        for (int i = 0; i < BattleDefs.PartySize; i++)
+        {
+            if (state.hp[i] <= 0)
+                continue;
+
+            int heal = Mathf.RoundToInt(state.maxHp[i] * rate);
+            state.hp[i] = Mathf.Min(state.maxHp[i], state.hp[i] + heal);
+        }
+    }
+
+    private int AttackPower(int index)
+    {
+        int power = StatOrDefault(allyAttack, index, 20);
+        float boost = state.attackBoost > 0 ? BattleDefs.AttackBoostRate : 1f;
+        return Mathf.RoundToInt(power * boost);
+    }
+
+    // ======================== 턴 진행 ========================
+
+    /// <summary>다음 행동 가능한 아군에게 입력을 넘기거나, 아군이 모두 끝났으면 적 턴을 진행한다.</summary>
+    private IEnumerator ResolveTurns()
+    {
+        while (true)
+        {
+            SkipUnavailableAllies();
+
+            if (state.current < BattleDefs.PartySize)
+            {
+                state.busy = false;
+                Refresh("* " + BattleDefs.Names[state.current] + "의 행동을 선택하세요.");
+                yield break;
+            }
+
+            yield return EnemyTurn();
+
+            if (state.ended)
+                yield break;
+
+            EndRound();
+        }
+    }
+
+    // 쓰러졌거나(메구밍은 휴식 중) 행동할 수 없는 아군은 건너뛴다.
+    private void SkipUnavailableAllies()
+    {
+        while (state.current < BattleDefs.PartySize && !CanAct(state.current))
+            state.current++;
+    }
+
+    private bool CanAct(int index)
+    {
+        if (state.hp[index] <= 0)
+            return false;
+
+        return !(index == BattleDefs.Megumin && state.IsMeguminResting);
+    }
+
+    private IEnumerator EnemyTurn()
+    {
+        state.busy = true;
+        Refresh("* 적의 턴!");
+        yield return new WaitForSecondsRealtime(BattleDefs.EnemyTurnDelay);
+
+        int target = PickEnemyTarget();
+
+        if (target < 0) // 생존 아군 없음
+        {
+            CheckEnd();
+            yield break;
+        }
+
+        int damage = EnemyDamage(target);
+        state.hp[target] = Mathf.Max(0, state.hp[target] - damage);
+
+        Refresh("* " + BattleDefs.Names[target] + "에게 " + damage + " 피해!");
+        yield return new WaitForSecondsRealtime(BattleDefs.ActionDelay);
+
+        CheckEnd();
+    }
+
+    // 도발 중이면 다크니스, 아니면 살아있는 아군 중 무작위. 없으면 -1
+    private int PickEnemyTarget()
+    {
+        if (state.taunt > 0 && state.hp[BattleDefs.Darkness] > 0)
+            return BattleDefs.Darkness;
+
+        var alive = new List<int>();
+
+        for (int i = 0; i < BattleDefs.PartySize; i++)
+            if (state.hp[i] > 0)
+                alive.Add(i);
+
+        return alive.Count == 0 ? -1 : alive[Random.Range(0, alive.Count)];
+    }
+
+    private int EnemyDamage(int target)
+    {
+        float damage = enemyAttack;
+
+        if (state.enemyAttackDown > 0)
+            damage *= BattleDefs.EnemyAttackDownRate;
+
+        if (target == BattleDefs.Darkness && state.taunt > 0)
+            damage *= BattleDefs.TauntDamageRate;
+
+        return Mathf.Max(1, Mathf.RoundToInt(damage));
+    }
+
+    // 라운드 종료: 쿨타임/효과 턴 감소, 다음 라운드 시작
+    private void EndRound()
+    {
+        for (int i = 0; i < BattleDefs.PartySize; i++)
+            state.cooldown[i] = Mathf.Max(0, state.cooldown[i] - 1);
+
+        state.enemyAttackDown = Mathf.Max(0, state.enemyAttackDown - 1);
+        state.attackBoost = Mathf.Max(0, state.attackBoost - 1);
+        state.taunt = Mathf.Max(0, state.taunt - 1);
+        state.meguminRest = Mathf.Max(0, state.meguminRest - 1);
+
+        state.round++;
+        state.current = 0;
+    }
+
+    // ======================== 종료 ========================
+
+    private bool CheckEnd()
+    {
+        if (state.enemyHp > 0 && state.AnyAllyAlive())
+            return false;
+
+        state.ended = true;
+        state.busy = false;
+        state.selecting = false;
+
+        Refresh(state.enemyHp == 0
+            ? "* VICTORY! 전투에서 승리했습니다!"
+            : "* DEFEAT! 전투에서 패배했습니다.");
+
+        if (returnToGuildAfterBattle)
+            StartCoroutine(ReturnToGuild());
+
+        return true;
+    }
+
+    private IEnumerator ReturnToGuild()
+    {
+        yield return new WaitForSecondsRealtime(returnDelay);
+
+        if (SceneLoader.Instance != null)
+            SceneLoader.Instance.LoadScene(SceneNames.Guild);
+        else
+            UnityEngine.SceneManagement.SceneManager.LoadScene(SceneNames.Guild);
+    }
+
+    // ======================== 화면 ========================
+
+    private void Refresh(string log) => view.Render(state, log);
 }

@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class TitleManager : MonoBehaviour
 {
     [Header("이동할 씬")]
-    public string nextSceneName = "02_Home";
+    public string nextSceneName = SceneNames.Home;
 
     [Header("버튼")]
     public Button touchToStartButton;
@@ -17,46 +17,58 @@ public class TitleManager : MonoBehaviour
 
     private void Start()
     {
-        touchToStartButton.onClick.AddListener(StartGame);
+        Bind(touchToStartButton, StartGame);
+        Bind(resetButton, OpenResetPanel);
+        Bind(yesButton, ResetData);
+        Bind(noButton, CloseResetPanel);
 
-        resetButton.onClick.AddListener(OpenResetPanel);
+        SetResetPanel(false);
+    }
 
-        yesButton.onClick.AddListener(ResetData);
-
-        noButton.onClick.AddListener(CloseResetPanel);
-
-        resetConfirmPanel.SetActive(false);
+    private static void Bind(Button button, UnityEngine.Events.UnityAction action)
+    {
+        if (button != null)
+            button.onClick.AddListener(action);
     }
 
     private void StartGame()
     {
-        Debug.Log("02_Home 이동");
+        EpisodeTransferData.Clear();
+        Debug.Log($"{nextSceneName} 이동");
 
-        if (AudioManager.Instance != null)
-        {
-        AudioManager.Instance.StopBGM();
-        }
-
-        SceneLoader.Instance.LoadScene(nextSceneName);
+        // BGM 정지는 SceneLoader 가 로딩 시작 시 처리한다.
+        if (SceneLoader.Instance != null)
+            SceneLoader.Instance.LoadScene(nextSceneName);
+        else
+            UnityEngine.SceneManagement.SceneManager.LoadScene(nextSceneName); // Title 씬 단독 테스트용
     }
 
-    private void OpenResetPanel()
-    {
-        resetConfirmPanel.SetActive(true);
-    }
+    private void OpenResetPanel() => SetResetPanel(true);
 
-    private void CloseResetPanel()
+    private void CloseResetPanel() => SetResetPanel(false);
+
+    private void SetResetPanel(bool active)
     {
-        resetConfirmPanel.SetActive(false);
+        if (resetConfirmPanel != null)
+            resetConfirmPanel.SetActive(active);
     }
 
     private void ResetData()
     {
         Debug.Log("데이터 초기화");
 
-        PlayerPrefs.DeleteAll();
-        PlayerPrefs.Save();
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.ClearAll();
+        }
+        else
+        {
+            PlayerPrefs.DeleteAll();
+            PlayerPrefs.Save();
+        }
 
-        resetConfirmPanel.SetActive(false);
+        EpisodeTransferData.Clear();
+
+        SetResetPanel(false);
     }
 }

@@ -1,10 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class AudioManager : MonoBehaviour
+public class AudioManager : Singleton<AudioManager>
 {
-    public static AudioManager Instance;
-
     [Header("Audio Source")]
     public AudioSource bgmSource;
     public AudioSource sfxSource;
@@ -15,51 +13,52 @@ public class AudioManager : MonoBehaviour
 
     private AudioClip currentBGM;
 
+    protected override bool Persistent => true;
 
-    private void Awake()
+    protected override void OnInitialize()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += OnSceneLoaded;
 
-            // 씬이 로드될 때 감지
-            SceneManager.sceneLoaded += OnSceneLoaded;
-
-            // 타이틀 BGM 재생
-            if (titleAudioData != null)
-            {
-                PlayBGM(titleAudioData.bgm);
-            }
-        }
-        else
-        {
-            Destroy(gameObject);
-            return;
-        }
+        // Boot 씬에서 타이틀 BGM 시작
+        PlayData(titleAudioData);
     }
 
+    protected override void OnDestroy()
+    {
+        if (Instance == this)
+            SceneManager.sceneLoaded -= OnSceneLoaded;
 
+        base.OnDestroy();
+    }
+
+    // 씬별 기본 BGM
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // Home 씬
-        if (scene.name == "02_Home")
+        switch (scene.name)
         {
-            if (homeAudioData != null)
-            {
-                PlayBGM(homeAudioData.bgm);
-            }
+            case SceneNames.Title:
+                PlayData(titleAudioData);
+                break;
+
+            case SceneNames.Home:
+                PlayData(homeAudioData);
+                break;
         }
     }
 
+    private void PlayData(AudioData data)
+    {
+        if (data != null)
+            PlayBGM(data.bgm);
+    }
 
     // BGM 재생
     public void PlayBGM(AudioClip clip, bool loop = true)
     {
-        if (clip == null)
+        if (clip == null || bgmSource == null)
             return;
 
-        // 같은 음악이면 다시 재생하지 않음
+        // 같은 음악이 이미 재생 중이면 다시 시작하지 않음
         if (currentBGM == clip && bgmSource.isPlaying)
             return;
 
@@ -71,43 +70,37 @@ public class AudioManager : MonoBehaviour
         bgmSource.Play();
     }
 
-
     // BGM 정지
     public void StopBGM()
     {
+        if (bgmSource == null)
+            return;
+
         bgmSource.Stop();
         bgmSource.clip = null;
         currentBGM = null;
     }
 
-
     // 효과음 재생
     public void PlaySFX(AudioClip clip)
     {
-        if (clip == null)
+        if (clip == null || sfxSource == null)
             return;
 
         sfxSource.PlayOneShot(clip);
     }
 
+    public void SetMasterVolume(float volume) => AudioListener.volume = Mathf.Clamp01(volume);
 
-    // 전체 볼륨
-    public void SetMasterVolume(float volume)
-    {
-        AudioListener.volume = Mathf.Clamp01(volume);
-    }
-
-
-    // BGM 볼륨
     public void SetBGMVolume(float volume)
     {
-        bgmSource.volume = Mathf.Clamp01(volume);
+        if (bgmSource != null)
+            bgmSource.volume = Mathf.Clamp01(volume);
     }
 
-
-    // 효과음 볼륨
     public void SetSFXVolume(float volume)
     {
-        sfxSource.volume = Mathf.Clamp01(volume);
+        if (sfxSource != null)
+            sfxSource.volume = Mathf.Clamp01(volume);
     }
 }

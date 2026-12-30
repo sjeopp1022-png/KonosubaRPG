@@ -1,76 +1,75 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
 
-public class BackgroundManager : MonoBehaviour
+/// <summary>배경 이미지를 페이드로 전환한다.</summary>
+public class BackgroundManager : Singleton<BackgroundManager>
 {
-    public static BackgroundManager Instance;
-
     [Header("배경")]
     public Image backgroundImage;
 
     [Header("페이드")]
     public Image fadeImage;
-
     public float fadeTime = 0.4f;
 
-    private Sprite currentBackground;
+    private Sprite targetBackground;
+    private Coroutine fadeRoutine;
 
-    private void Awake()
+    protected override void OnInitialize()
     {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
+        if (backgroundImage != null)
+            targetBackground = backgroundImage.sprite;
     }
 
     public void ChangeBackground(Sprite background)
     {
-        if (background == null)
+        if (background == null || background == targetBackground)
             return;
 
-        if (currentBackground == background)
-            return;
+        targetBackground = background;
 
-        StopAllCoroutines();
-        StartCoroutine(FadeBackground(background));
+        if (fadeRoutine != null)
+            StopCoroutine(fadeRoutine);
+
+        fadeRoutine = StartCoroutine(FadeBackground(background));
     }
 
-    private IEnumerator FadeBackground(Sprite nextBackground)
+    private IEnumerator FadeBackground(Sprite next)
     {
-        // Fade Out
+        // 전환 도중 새 요청이 와도 현재 알파에서 이어서 어두워진다.
+        yield return Fade(GetFadeAlpha(), 1f);
+
+        if (backgroundImage != null)
+            backgroundImage.sprite = next;
+
+        yield return Fade(1f, 0f);
+
+        fadeRoutine = null;
+    }
+
+    private IEnumerator Fade(float from, float to)
+    {
         float t = 0f;
 
         while (t < fadeTime)
         {
-            t += Time.deltaTime;
-
-            Color c = fadeImage.color;
-            c.a = Mathf.Lerp(0f, 1f, t / fadeTime);
-            fadeImage.color = c;
-
+            t += Time.unscaledDeltaTime;
+            SetFadeAlpha(Mathf.Lerp(from, to, t / fadeTime));
             yield return null;
         }
 
-        backgroundImage.sprite = nextBackground;
-        currentBackground = nextBackground;
+        SetFadeAlpha(to);
+    }
 
-        // Fade In
-        t = 0f;
+    private float GetFadeAlpha() => fadeImage != null ? fadeImage.color.a : 0f;
 
-        while (t < fadeTime)
-        {
-            t += Time.deltaTime;
+    private void SetFadeAlpha(float alpha)
+    {
+        if (fadeImage == null)
+            return;
 
-            Color c = fadeImage.color;
-            c.a = Mathf.Lerp(1f, 0f, t / fadeTime);
-            fadeImage.color = c;
-
-            yield return null;
-        }
-
-        Color end = fadeImage.color;
-        end.a = 0f;
-        fadeImage.color = end;
+        Color c = fadeImage.color;
+        c.a = alpha;
+        fadeImage.color = c;
     }
 }

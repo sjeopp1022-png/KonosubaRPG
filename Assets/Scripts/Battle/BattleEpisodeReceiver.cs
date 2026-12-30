@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [System.Serializable]
@@ -10,41 +9,56 @@ public class EpisodePanelData
 
 public class BattleEpisodeReceiver : MonoBehaviour
 {
-    [Header("에피소드별 패널 연결")]
-    [SerializeField]
-    private EpisodePanelData[] episodePanels;
+    [SerializeField] private BattleManager battle;
+    [SerializeField] private string previewEpisodeId = "episode_001";
+    [SerializeField] private EpisodePanelData[] episodePanels;
+
+    private GameObject activePanel;
 
     private void Awake()
     {
-        // 모든 에피소드 패널 비활성화
-        foreach (EpisodePanelData data in episodePanels)
-        {
-            if (data.targetPanel != null)
-            {
-                data.targetPanel.SetActive(false);
-            }
-        }
-
-        // 길드에서 전달받은 에피소드 ID
         string selectedId = EpisodeTransferData.SelectedEpisodeId;
+        EpisodeTransferData.Clear();
+        if (string.IsNullOrEmpty(selectedId))
+            selectedId = previewEpisodeId;
 
-        Debug.Log("전달받은 에피소드 ID: " + selectedId);
+        if (episodePanels == null)
+            return;
 
-        // ID에 맞는 패널 활성화
-        foreach (EpisodePanelData data in episodePanels)
+        foreach (EpisodePanelData episode in episodePanels)
         {
-            if (data.episodeId == selectedId)
-            {
-                if (data.targetPanel != null)
-                {
-                    data.targetPanel.SetActive(true);
-                    Debug.Log("에피소드 패널 활성화: " + data.episodeId);
-                }
+            if (episode?.targetPanel == null)
+                continue;
 
-                return;
-            }
+            if (activePanel == null && episode.episodeId == selectedId)
+                activePanel = episode.targetPanel;
         }
 
-        Debug.LogWarning("해당 에피소드의 패널을 찾지 못했습니다: " + selectedId);
+        foreach (EpisodePanelData episode in episodePanels)
+        {
+            if (episode?.targetPanel != null)
+                episode.targetPanel.SetActive(episode.targetPanel == activePanel);
+        }
+
+        if (activePanel == null)
+            Debug.LogWarning($"해당 에피소드의 패널을 찾지 못했습니다: {selectedId}", this);
+    }
+
+    private void Start()
+    {
+        if (battle == null)
+        {
+            Debug.LogError("BattleEpisodeReceiver에 BattleManager를 연결하세요.", this);
+            return;
+        }
+
+        StorySystem story = activePanel != null ? activePanel.GetComponentInChildren<StorySystem>(true) : null;
+        if (story != null && story.TryPlay(battle.BeginBattle, "전투 시작"))
+            return;
+
+        if (story != null && story.storyDialogueBox != null)
+            story.storyDialogueBox.gameObject.SetActive(false);
+
+        battle.BeginBattle();
     }
 }

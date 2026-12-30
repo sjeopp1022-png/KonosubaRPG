@@ -1,32 +1,31 @@
-
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
+/// <summary>Guild 에서 고른 에피소드를 배틀 씬에 전달한다.</summary>
 public class EpisodeSelectionManager : MonoBehaviour
 {
-    [Header("배틀 씬 설정")]
-    [SerializeField] private string battleSceneName = "04_Battle";
+    [SerializeField] private string battleSceneName = SceneNames.Battle;
+
+    private bool openingEpisode;
 
     public void OnClickEpisode(string episodeId)
     {
-        if (string.IsNullOrEmpty(episodeId))
+        SceneLoader loader = SceneLoader.Instance;
+        if (openingEpisode || (loader != null && loader.IsLoading))
+            return;
+
+        if (string.IsNullOrWhiteSpace(episodeId) || !Application.CanStreamedLevelBeLoaded(battleSceneName))
         {
-            Debug.LogWarning("에피소드 ID가 비어 있습니다.");
+            Debug.LogWarning("에피소드 ID와 배틀 씬 연결을 확인하세요.", this);
             return;
         }
 
-        if (SceneLoader.Instance == null)
-        {
-            Debug.LogError("SceneLoader를 찾을 수 없습니다.");
-            return;
-        }
-
-        // 선택한 에피소드 ID 전달
+        openingEpisode = true;
         EpisodeTransferData.SetEpisode(episodeId);
 
-        Debug.Log("선택한 에피소드: " + episodeId);
-        Debug.Log("SceneLoader 직접 호출");
-
-        // SceneLoader를 통해 배틀 씬 이동
-        SceneLoader.Instance.LoadScene(battleSceneName);
+        if (loader != null)
+            loader.LoadScene(battleSceneName);
+        else
+            SceneManager.LoadScene(battleSceneName);
     }
 }

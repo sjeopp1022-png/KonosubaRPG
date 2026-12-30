@@ -1,43 +1,44 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// 게임 시작 초기화 + 씬 이동 담당
-/// </summary>
+/// <summary>게임 시작 시 필수 매니저를 확인하고 타이틀로 이동한다.</summary>
 public class BootManager : MonoBehaviour
 {
+    private const float TitleDelay = 0.5f;
+
     private void Start()
     {
         Debug.Log("Boot 시작");
 
-        InitSystems();
-
-        // 아주 짧게 대기 후 씬 이동 (안정성 확보)
-        Invoke(nameof(LoadTitle), 0.5f);
+        if (CheckSystems())
+            Invoke(nameof(LoadTitle), TitleDelay); // 잠깐 대기 후 이동 (초기화 안정성)
     }
 
-    private void InitSystems()
+    private static bool CheckSystems()
     {
-        if (GameManager.Instance == null)
-            Debug.LogWarning("GameManager 없음");
+        bool ok = true;
 
-        if (UIManager.Instance == null)
-            Debug.LogWarning("UIManager 없음");
+        ok &= Require(GameManager.Instance, nameof(GameManager));
+        ok &= Require(UIManager.Instance, nameof(UIManager));
+        ok &= Require(AudioManager.Instance, nameof(AudioManager));
+        ok &= Require(SaveManager.Instance, nameof(SaveManager));
+        ok &= Require(SceneLoader.Instance, nameof(SceneLoader));
 
-        if (AudioManager.Instance == null)
-            Debug.LogWarning("AudioManager 없음");
+        return ok;
+    }
 
-        if (SaveManager.Instance == null)
-            Debug.LogWarning("SaveManager 없음");
+    private static bool Require(Object system, string name)
+    {
+        if (system != null)
+            return true;
 
-        if (SceneLoader.Instance == null)
-            Debug.LogWarning("SceneLoader 없음");
+        Debug.LogError($"[Boot] {name} 가 Boot 씬에 없습니다.");
+        return false;
     }
 
     private void LoadTitle()
     {
         Debug.Log("Title 씬 이동");
-
-        SceneManager.LoadScene("01_Title");
+        SceneManager.LoadScene(SceneNames.Title);
     }
 }

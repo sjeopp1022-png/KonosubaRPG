@@ -1,95 +1,70 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CharacterManager : MonoBehaviour
+/// <summary>스토리/튜토리얼의 좌우 캐릭터 이미지를 관리한다.</summary>
+public class CharacterManager : Singleton<CharacterManager>
 {
-    public static CharacterManager Instance;
-
     [Header("캐릭터 이미지")]
     public Image leftCharacter;
-
     public Image rightCharacter;
 
     [Header("강조 설정")]
     [Range(0f, 1f)]
     public float dimAlpha = 0.4f;
 
-    private void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
+    public void ShowLeft(Sprite sprite) => Show(leftCharacter, sprite);
 
-    // 왼쪽 캐릭터 표시
-    public void ShowLeft(Sprite sprite)
-    {
-        if (sprite == null)
-        {
-            leftCharacter.gameObject.SetActive(false);
-            return;
-        }
+    public void ShowRight(Sprite sprite) => Show(rightCharacter, sprite);
 
-        leftCharacter.sprite = sprite;
-        leftCharacter.gameObject.SetActive(true);
-    }
-
-    // 오른쪽 캐릭터 표시
-    public void ShowRight(Sprite sprite)
-    {
-        if (sprite == null)
-        {
-            rightCharacter.gameObject.SetActive(false);
-            return;
-        }
-
-        rightCharacter.sprite = sprite;
-        rightCharacter.gameObject.SetActive(true);
-    }
-
-    // 모두 숨기기
     public void HideAll()
     {
-        leftCharacter.gameObject.SetActive(false);
-        rightCharacter.gameObject.SetActive(false);
+        SetVisible(leftCharacter, false);
+        SetVisible(rightCharacter, false);
     }
 
     // 왼쪽 강조
-    public void HighlightLeft()
-    {
-        if (leftCharacter.gameObject.activeSelf)
-            SetAlpha(leftCharacter, 1f);
-
-        if (rightCharacter.gameObject.activeSelf)
-            SetAlpha(rightCharacter, dimAlpha);
-    }
+    public void HighlightLeft() => Highlight(1f, dimAlpha);
 
     // 오른쪽 강조
-    public void HighlightRight()
-    {
-        if (leftCharacter.gameObject.activeSelf)
-            SetAlpha(leftCharacter, dimAlpha);
+    public void HighlightRight() => Highlight(dimAlpha, 1f);
 
-        if (rightCharacter.gameObject.activeSelf)
-            SetAlpha(rightCharacter, 1f);
+    // 둘 다 강조 (나레이션용)
+    public void HighlightBoth() => Highlight(1f, 1f);
+
+    private void Show(Image image, Sprite sprite)
+    {
+        if (image == null)
+            return;
+
+        if (sprite == null)
+        {
+            SetVisible(image, false);
+            return;
+        }
+
+        image.sprite = sprite;
+        SetAlpha(image, 1f); // 이전에 어두워진 상태가 남지 않도록 초기화
+        SetVisible(image, true);
     }
 
-    // 둘 다 강조(나레이션용)
-    public void HighlightBoth()
+    private void Highlight(float leftAlpha, float rightAlpha)
     {
-        if (leftCharacter.gameObject.activeSelf)
-            SetAlpha(leftCharacter, 1f);
+        if (IsVisible(leftCharacter))
+            SetAlpha(leftCharacter, leftAlpha);
 
-        if (rightCharacter.gameObject.activeSelf)
-            SetAlpha(rightCharacter, 1f);
+        if (IsVisible(rightCharacter))
+            SetAlpha(rightCharacter, rightAlpha);
     }
 
-    private void SetAlpha(Image image, float alpha)
+    private static bool IsVisible(Image image) => image != null && image.gameObject.activeSelf;
+
+    private static void SetVisible(Image image, bool visible)
+    {
+        if (image != null)
+            image.gameObject.SetActive(visible);
+    }
+
+    private static void SetAlpha(Image image, float alpha)
     {
         Color c = image.color;
         c.a = alpha;
