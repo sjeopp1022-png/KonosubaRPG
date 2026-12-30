@@ -14,13 +14,23 @@ public class StorySystem : MonoBehaviour
 
     private int currentIndex = 0;
 
-    private void Awake()
+private void Awake()
+{
+    // 기존 싱글톤 참조는 유지하되,
+    // 다른 StorySystem 인스턴스를 삭제하지 않는다.
+    if (Instance == null)
     {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
+        Instance = this;
     }
+}
+
+private void OnDestroy()
+{
+    if (Instance == this)
+    {
+        Instance = null;
+    }
+}
 
     // 스토리 시작
     public void StartStory()
