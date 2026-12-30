@@ -910,7 +910,7 @@ MonoBehaviour:
           restRounds: 0
       allyMaxHp: 
       allyAttack: 
-      enemyMaxHp: 500
+      enemyMaxHp: 100
       enemyAttack: 40
       enemyName: 
       enemyPortrait: {fileID: 0}
@@ -1035,7 +1035,7 @@ MonoBehaviour:
           restRounds: 0
       allyMaxHp: 
       allyAttack: 
-      enemyMaxHp: 500
+      enemyMaxHp: 300
       enemyAttack: 40
       enemyName: 
       enemyPortrait: {fileID: 0}
