@@ -3,20 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// 턴제 전투 진행 규칙.
-/// 아군 4명이 순서대로 행동(공격/스킬) → 적 턴 → 다음 라운드.
-/// UI 는 BattleView, 값은 BattleState, 상수/표시 데이터는 BattleDefs 에 있다.
-/// </summary>
+/// <summary>선택한 에피소드의 파티와 적 데이터로 턴제 전투를 진행한다.</summary>
 public class BattleManager : MonoBehaviour
 {
     [SerializeField] private BattleView view;
 
+    [SerializeField] private BattleRules rules = new BattleRules();
     [SerializeField, Min(0)] private float resultDisplayDelay = 2.5f;
 
-    private readonly BattleState state = new BattleState();
-    private readonly int[] allyAttack = new int[BattleDefs.PartySize];
-    private int enemyAttack;
+    private BattleState state;
+    private EpisodeBattleData encounter;
     private Action<BattleResult> onFinished;
     private bool started;
 
@@ -26,49 +22,41 @@ public class BattleManager : MonoBehaviour
             view.gameObject.SetActive(false);
     }
 
-    public void BeginBattle(EpisodeBattleData battleData, Action<BattleResult> finished)
+    public bool BeginBattle(EpisodeBattleData battleData, Action<BattleResult> finished)
     {
         if (started || !isActiveAndEnabled)
-            return;
+            return false;
 
         if (view == null || !view.IsConfigured)
         {
             Debug.LogError("BattleManager의 BattleView와 UI 연결을 확인하세요.", this);
-            return;
+            return false;
         }
 
         if (battleData == null || !battleData.IsConfigured)
         {
             Debug.LogError("BattleManager에 유효한 전투 데이터가 전달되지 않았습니다.", this);
-            return;
+            return false;
         }
 
-        InitState(battleData);
+        rules ??= new BattleRules();
+        encounter = battleData;
+        state = new BattleState(battleData.GetParty(), rules, battleData.EnemyMaxHp);
+        view.SetParty(state.party);
+        view.SetEnemy(battleData.EnemyName, battleData.EnemyPortrait);
+        AudioManager.Instance?.PlayBGM(battleData.BattleBgm);
         onFinished = finished;
         started = true;
         view.Bind(this);
-        Refresh("* 전투 시작! " + BattleDefs.Names[state.current] + "의 행동을 선택하세요.");
+        Refresh("* 전투 시작! " + state.party[state.current].Name + "의 행동을 선택하세요.");
         view.gameObject.SetActive(true);
+        return true;
     }
 
     private void OnDestroy()
     {
         if (started && view != null)
             view.Unbind(this);
-    }
-
-    private void InitState(EpisodeBattleData battleData)
-    {
-        for (int i = 0; i < BattleDefs.PartySize; i++)
-        {
-            state.maxHp[i] = battleData.GetAllyMaxHp(i);
-            state.hp[i] = state.maxHp[i];
-            allyAttack[i] = battleData.GetAllyAttack(i);
-        }
-
-        enemyAttack = battleData.EnemyAttack;
-        state.enemyMaxHp = battleData.EnemyMaxHp;
-        state.enemyHp = state.enemyMaxHp;
     }
 
     // ======================== 입력 ========================
@@ -81,13 +69,13 @@ public class BattleManager : MonoBehaviour
         if (!started || !isActiveAndEnabled || state.busy || state.ended || state.selecting)
             return;
 
-        if (useSkill && state.cooldown[state.current] > 0)
+        BattleSkill skill = state.skills[state.current];
+        if (useSkill && (skill.Effect == BattleSkillEffect.None || state.cooldown[state.current] > 0))
             return;
 
         state.chosenSkill = useSkill;
 
-        // 일반 공격, 카즈마/메구밍 스킬은 적을 클릭해서 대상 지정
-        bool needsTarget = !useSkill || state.current == BattleDefs.Kazuma || state.current == BattleDefs.Megumin;
+        bool needsTarget = !useSkill || skill.TargetsEnemy;
 
         if (needsTarget)
         {
@@ -125,13 +113,14 @@ public class BattleManager : MonoBehaviour
         state.busy = true;
 
         int actor = state.current;
-        string message = BattleDefs.Names[actor] + "의 " + (useSkill ? BattleDefs.Skills[actor] : BattleDefs.Attacks[actor]) + "!";
+        BattleAllyData ally = state.party[actor];
+        string message = $"{ally.Name}의 {(useSkill ? state.skills[actor].Name : ally.AttackName)}!";
         int damage = 0;
 
         if (useSkill)
             damage = UseSkill(actor, ref message);
-        else if (actor == BattleDefs.Darkness)
-            message += " MISS!"; // 다크니스의 공격은 항상 빗나간다.
+        else if (ally.Misses(rules))
+            message += " MISS!";
         else
             damage = AttackPower(actor);
 
@@ -141,7 +130,7 @@ public class BattleManager : MonoBehaviour
             message += " " + damage + " 피해!";
 
         Refresh("* " + message);
-        yield return new WaitForSecondsRealtime(BattleDefs.ActionDelay);
+        yield return new WaitForSecondsRealtime(rules.actionDelay);
 
         if (CheckEnd())
             yield break;
@@ -153,37 +142,43 @@ public class BattleManager : MonoBehaviour
     /// <summary>스킬 효과를 적용하고, 적에게 준 피해량을 돌려준다.</summary>
     private int UseSkill(int actor, ref string message)
     {
-        state.cooldown[actor] = BattleDefs.SkillCooldown;
+        BattleSkill skill = state.skills[actor];
+        state.cooldown[actor] = skill.Cooldown;
 
-        switch (actor)
+        switch (skill.Effect)
         {
-            case BattleDefs.Kazuma: // 스틸: 적 공격력 감소
-                state.enemyAttackDown = BattleDefs.EffectTurns;
+            case BattleSkillEffect.WeakenEnemy:
+                state.enemyAttackDown = skill.Turns;
+                state.enemyAttackMultiplier = skill.Multiplier;
                 message += " 적 공격력 감소!";
                 return 0;
 
-            case BattleDefs.Aqua: // 화조풍월: 전체 회복 + 공격력 증가
-                state.attackBoost = BattleDefs.EffectTurns;
-                HealParty(BattleDefs.AquaHealRate);
+            case BattleSkillEffect.HealAndBoostParty:
+                state.attackBoost = skill.Turns;
+                state.attackBoostMultiplier = skill.Multiplier;
+                HealParty(skill.HealRate);
                 message += " 전체 회복 및 공격력 증가!";
                 return 0;
 
-            case BattleDefs.Megumin: // 폭렬 마법: 사용할수록 강해지고, 이후 휴식
-                state.meguminRest = BattleDefs.MeguminRestTurns;
-                return AttackPower(actor) * (BattleDefs.ExplosionBaseRate + state.explosions++);
+            case BattleSkillEffect.DamageEnemy:
+                state.rest[actor] = skill.RestRounds > 0 ? skill.RestRounds + 1 : 0;
+                return Mathf.RoundToInt(AttackPower(actor) * (skill.Multiplier + skill.Growth * state.skillUses[actor]++));
 
-            case BattleDefs.Darkness: // 디코이: 도발 + 피해 감소
-                state.taunt = BattleDefs.EffectTurns;
+            case BattleSkillEffect.Taunt:
+                state.taunt = skill.Turns;
+                state.tauntingAlly = actor;
+                state.tauntDamageMultiplier = skill.Multiplier;
                 message += " 방어 강화 및 도발!";
                 return 0;
-        }
 
-        return 0;
+            default:
+                return 0;
+        }
     }
 
     private void HealParty(float rate)
     {
-        for (int i = 0; i < BattleDefs.PartySize; i++)
+        for (int i = 0; i < state.party.Length; i++)
         {
             if (state.hp[i] <= 0)
                 continue;
@@ -195,8 +190,8 @@ public class BattleManager : MonoBehaviour
 
     private int AttackPower(int index)
     {
-        int power = allyAttack[index];
-        float boost = state.attackBoost > 0 ? BattleDefs.AttackBoostRate : 1f;
+        int power = state.party[index].attack;
+        float boost = state.attackBoost > 0 ? state.attackBoostMultiplier : 1f;
         return Mathf.RoundToInt(power * boost);
     }
 
@@ -209,10 +204,10 @@ public class BattleManager : MonoBehaviour
         {
             SkipUnavailableAllies();
 
-            if (state.current < BattleDefs.PartySize)
+            if (state.current < state.party.Length)
             {
                 state.busy = false;
-                Refresh("* " + BattleDefs.Names[state.current] + "의 행동을 선택하세요.");
+                Refresh("* " + state.party[state.current].Name + "의 행동을 선택하세요.");
                 yield break;
             }
 
@@ -225,26 +220,21 @@ public class BattleManager : MonoBehaviour
         }
     }
 
-    // 쓰러졌거나(메구밍은 휴식 중) 행동할 수 없는 아군은 건너뛴다.
+    // 쓰러졌거나 휴식 중인 아군은 건너뛴다.
     private void SkipUnavailableAllies()
     {
-        while (state.current < BattleDefs.PartySize && !CanAct(state.current))
+        while (state.current < state.party.Length && !CanAct(state.current))
             state.current++;
     }
 
-    private bool CanAct(int index)
-    {
-        if (state.hp[index] <= 0)
-            return false;
-
-        return !(index == BattleDefs.Megumin && state.IsMeguminResting);
-    }
+    private bool CanAct(int index) => state.hp[index] > 0 && state.rest[index] == 0;
 
     private IEnumerator EnemyTurn()
     {
         state.busy = true;
-        Refresh("* 적의 턴!");
-        yield return new WaitForSecondsRealtime(BattleDefs.EnemyTurnDelay);
+        string attackName = encounter.EnemyAttackName;
+        Refresh(string.IsNullOrWhiteSpace(attackName) ? "* 적의 턴!" : $"* {attackName}!");
+        yield return new WaitForSecondsRealtime(rules.enemyTurnDelay);
 
         int target = PickEnemyTarget();
 
@@ -257,36 +247,51 @@ public class BattleManager : MonoBehaviour
         int damage = EnemyDamage(target);
         state.hp[target] = Mathf.Max(0, state.hp[target] - damage);
 
-        Refresh("* " + BattleDefs.Names[target] + "에게 " + damage + " 피해!");
-        yield return new WaitForSecondsRealtime(BattleDefs.ActionDelay);
+        Refresh("* " + state.party[target].Name + "에게 " + damage + " 피해!");
+        yield return new WaitForSecondsRealtime(rules.actionDelay);
 
         CheckEnd();
     }
 
-    // 도발 중이면 다크니스, 아니면 살아있는 아군 중 무작위. 없으면 -1
     private int PickEnemyTarget()
     {
-        if (state.taunt > 0 && state.hp[BattleDefs.Darkness] > 0)
-            return BattleDefs.Darkness;
+        if (state.taunt > 0 && state.hp[state.tauntingAlly] > 0)
+            return state.tauntingAlly;
 
         var alive = new List<int>();
-
-        for (int i = 0; i < BattleDefs.PartySize; i++)
+        for (int i = 0; i < state.party.Length; i++)
             if (state.hp[i] > 0)
                 alive.Add(i);
 
-        return alive.Count == 0 ? -1 : alive[UnityEngine.Random.Range(0, alive.Count)];
+        if (alive.Count == 0)
+            return -1;
+
+        return encounter.Targeting switch
+        {
+            EnemyTargeting.FirstLiving => alive[0],
+            EnemyTargeting.LowestHp => FindLowestHp(alive),
+            _ => alive[UnityEngine.Random.Range(0, alive.Count)]
+        };
+    }
+
+    private int FindLowestHp(List<int> alive)
+    {
+        int target = alive[0];
+        foreach (int candidate in alive)
+            if (state.hp[candidate] < state.hp[target])
+                target = candidate;
+        return target;
     }
 
     private int EnemyDamage(int target)
     {
-        float damage = enemyAttack;
+        float damage = encounter.EnemyAttack;
 
         if (state.enemyAttackDown > 0)
-            damage *= BattleDefs.EnemyAttackDownRate;
+            damage *= state.enemyAttackMultiplier;
 
-        if (target == BattleDefs.Darkness && state.taunt > 0)
-            damage *= BattleDefs.TauntDamageRate;
+        if (state.taunt > 0 && target == state.tauntingAlly)
+            damage *= state.tauntDamageMultiplier;
 
         return Mathf.Max(1, Mathf.RoundToInt(damage));
     }
@@ -294,13 +299,15 @@ public class BattleManager : MonoBehaviour
     // 라운드 종료: 쿨타임/효과 턴 감소, 다음 라운드 시작
     private void EndRound()
     {
-        for (int i = 0; i < BattleDefs.PartySize; i++)
+        for (int i = 0; i < state.party.Length; i++)
+        {
             state.cooldown[i] = Mathf.Max(0, state.cooldown[i] - 1);
+            state.rest[i] = Mathf.Max(0, state.rest[i] - 1);
+        }
 
         state.enemyAttackDown = Mathf.Max(0, state.enemyAttackDown - 1);
         state.attackBoost = Mathf.Max(0, state.attackBoost - 1);
         state.taunt = Mathf.Max(0, state.taunt - 1);
-        state.meguminRest = Mathf.Max(0, state.meguminRest - 1);
 
         state.round++;
         state.current = 0;
