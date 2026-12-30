@@ -716,7 +716,7 @@ MonoBehaviour:
         maxHp: 100
         attack: 30
         skill:
-          effect: 0
+          effect: 1
           displayName: 
           overrideValues: 0
           cooldown: 3
@@ -793,7 +793,7 @@ MonoBehaviour:
         maxHp: 100
         attack: 30
         skill:
-          effect: 0
+          effect: 1
           displayName: 
           overrideValues: 0
           cooldown: 3
@@ -826,23 +826,6 @@ MonoBehaviour:
         basicAttack: 0
         maxHp: 125
         attack: 35
-        skill:
-          effect: 0
-          displayName: 
-          overrideValues: 0
-          cooldown: 3
-          effectTurns: 2
-          multiplier: 1
-          healRate: 0.2
-          growthPerUse: 0
-          restRounds: 0
-      - character: 3
-        displayName: 
-        portrait: {fileID: 0}
-        attackName: 
-        basicAttack: 0
-        maxHp: 200
-        attack: 25
         skill:
           effect: 0
           displayName: 
@@ -904,7 +887,7 @@ MonoBehaviour:
         maxHp: 100
         attack: 30
         skill:
-          effect: 0
+          effect: 2
           displayName: 
           overrideValues: 0
           cooldown: 3
