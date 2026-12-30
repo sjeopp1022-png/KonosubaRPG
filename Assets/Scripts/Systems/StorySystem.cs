@@ -42,10 +42,10 @@ public class StorySystem : MonoBehaviour
             homeManager.EndStory();
     }
 
-    public bool TryPlay(Action finished, string completionLabel = "다음")
+    public bool TryPlay(Action finished, string completionLabel = ">")
         => TryPlay(storyLines, finished, completionLabel);
 
-    public bool TryPlay(IReadOnlyList<StoryData> lines, Action finished, string completionLabel = "다음")
+    public bool TryPlay(IReadOnlyList<StoryData> lines, Action finished, string completionLabel = ">")
     {
         DialogueSystem dialogue = DialogueSystem.Instance;
         if (playing || !isActiveAndEnabled || lines == null || lines.Count == 0 || lines.Any(line => line == null) ||
@@ -85,7 +85,7 @@ public class StorySystem : MonoBehaviour
         StoryData data = currentLines[currentIndex];
 
         if (storyDialogueBox.nextLabel != null)
-            storyDialogueBox.nextLabel.text = currentIndex == currentLines.Count - 1 ? finalButtonText : "다음";
+            storyDialogueBox.nextLabel.text = currentIndex == currentLines.Count - 1 ? finalButtonText : ">";
 
         if (BackgroundManager.Instance != null)
             BackgroundManager.Instance.ChangeBackground(data.background);
